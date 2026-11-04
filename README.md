@@ -7,6 +7,8 @@ Linkly is a URL shortener with per-user link management and click analytics.
 Requirements: Docker Compose, Java 21, Maven, and Node.js.
 
 1. Copy `.env.example` to `.env` and set a local `POSTGRES_PASSWORD`.
+   Keep `ID_SCRAMBLE_KEY` stable across restarts; it must be a positive odd integer
+   not divisible by 31.
 2. Start the backend and its dependencies:
 
    ```sh

@@ -16,6 +16,10 @@ spring:
       host: ${SPRING_DATA_REDIS_HOST:localhost}
       port: ${SPRING_DATA_REDIS_PORT:6379}
 
+linkly:
+  id:
+    scramble-key: ${ID_SCRAMBLE_KEY:}
+
 management:
   endpoints:
     web:

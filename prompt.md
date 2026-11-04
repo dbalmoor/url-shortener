@@ -102,8 +102,8 @@ Done when: `docker compose up` starts everything and /actuator/health returns UP
 ```
 Milestone M1. Create Flyway migrations for the tables in design.md section 3 and the
 JPA entities and repositories (users, links). 
-✍ I will write: the Base62 encoder and the scrambler `(n * K) mod 62^7` (ADR-01).
-For the ✍ part give me only: class and method signatures, the contract, edge cases,
+the Base62 encoder and the scrambler `(n * K) mod 62^7` (ADR-01).
+Class and method signatures, the contract, edge cases,
 and the tests that must pass. Include a property-style test that proves the mapping is
 a bijection on a sample range, and a test that codes are always 7 characters.
 Done when: migrations apply on Testcontainers Postgres and my ID tests pass.
@@ -114,7 +114,7 @@ Done when: migrations apply on Testcontainers Postgres and my ID tests pass.
 Milestone M2. Implement register, login, refresh (with rotation and reuse detection) and
 logout per design.md section 7. Use Spring Security 6 stateless config, BCrypt, JWT
 HS256 with the secret from an environment variable, refresh tokens stored as SHA-256
-hashes. ✍ I will write the refresh-token rotation logic (the reuse-detection part).
+hashes. Write the refresh-token rotation logic (the reuse-detection part).
 Add integration tests: wrong password, expired token, reused refresh token revokes all
 tokens of that user. Done when: all auth tests pass and Swagger UI shows the endpoints.
 ```
