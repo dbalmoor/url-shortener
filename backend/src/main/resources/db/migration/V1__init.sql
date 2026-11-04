@@ -1,0 +1,1 @@
+-- Initial schema migration. Schema changes are introduced in subsequent migrations.
