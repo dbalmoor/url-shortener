@@ -1,6 +1,6 @@
 package com.linkly.link;
 
-import com.linkly.auth.User;
+import com.linkly.auth.entity.User;
 import com.linkly.link.idgen.GeneratedLinkId;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

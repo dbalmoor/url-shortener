@@ -11,12 +11,21 @@ spring:
       ddl-auto: validate
   flyway:
     enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
   data:
     redis:
       host: ${SPRING_DATA_REDIS_HOST:localhost}
       port: ${SPRING_DATA_REDIS_PORT:6379}
 
 linkly:
+  cors:
+    allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:5173}
+  auth:
+    jwt-secret: ${JWT_SECRET:}
+    access-token-ttl: PT15M
+    refresh-token-ttl: P30D
   id:
     scramble-key: ${ID_SCRAMBLE_KEY:}
 

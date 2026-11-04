@@ -1,4 +1,4 @@
-package com.linkly.auth;
+package com.linkly.auth.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

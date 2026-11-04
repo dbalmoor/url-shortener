@@ -123,7 +123,7 @@ tokens of that user. Done when: all auth tests pass and Swagger UI shows the end
 ```
 Milestone M3. Implement the link endpoints in design.md section 9: create (generated code
 and custom alias), list (pagination, sort, search), get, update, soft delete. Validate
-URLs per FR-6/FR-7. ✍ I will write the URL validator (scheme check, private/loopback
+URLs per FR-6/FR-7. Write the URL validator (scheme check, private/loopback
 IP rejection, own-host rejection) and the reserved-alias check. Ownership rule: another
 user's link returns 404. Tests: duplicate alias returns 409, 50 parallel creates with the
 same alias yield exactly one success, ownership checks.

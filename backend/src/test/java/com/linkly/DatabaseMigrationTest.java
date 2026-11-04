@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.linkly.link.idgen.GeneratedLinkId;
 import com.linkly.link.idgen.LinkIdGenerator;
+import java.security.SecureRandom;
+import java.util.Base64;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -19,6 +21,8 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 @Testcontainers(disabledWithoutDocker = true)
 class DatabaseMigrationTest {
 
+    private static final String JWT_SECRET = randomJwtSecret();
+
     @Container
     private static final PostgreSQLContainer<?> POSTGRES =
             new PostgreSQLContainer<>("postgres:16-alpine");
@@ -29,6 +33,7 @@ class DatabaseMigrationTest {
         registry.add("spring.datasource.username", POSTGRES::getUsername);
         registry.add("spring.datasource.password", POSTGRES::getPassword);
         registry.add("linkly.id.scramble-key", () -> "12345678901234567");
+        registry.add("linkly.auth.jwt-secret", () -> JWT_SECRET);
     }
 
     @Autowired
@@ -52,5 +57,11 @@ class DatabaseMigrationTest {
 
         assertEquals(1L, generatedId.id());
         assertEquals(7, generatedId.code().length());
+    }
+
+    private static String randomJwtSecret() {
+        byte[] secret = new byte[32];
+        new SecureRandom().nextBytes(secret);
+        return Base64.getEncoder().encodeToString(secret);
     }
 }
