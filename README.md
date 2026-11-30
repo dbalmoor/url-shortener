@@ -10,20 +10,25 @@ Requirements: Docker Compose, Java 21, Maven, and Node.js.
    private JWT secret with at least 32 random bytes. For example, in PowerShell:
 
    ```powershell
-   [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+   $bytes = New-Object byte[] 32
+   [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+   [Convert]::ToBase64String($bytes)
    ```
 
    Put the generated value in `JWT_SECRET`. Keep `ID_SCRAMBLE_KEY` stable across
    restarts; when link ID generation is used, it must be a positive odd integer not
    divisible by 31. Do not use the example values as production secrets.
+   `LINKLY_PUBLIC_HOST` defaults to `localhost`; set it to the deployed short-link
+   hostname before accepting links in production.
 2. Start the backend and its dependencies:
 
    ```sh
    docker compose up --build
    ```
 
-3. Check backend health at <http://localhost:8080/actuator/health>. Interactive API
-   documentation is at <http://localhost:8080/swagger-ui.html>.
+3. Check backend health at <http://localhost:8080/actuator/health>, redirect cache
+   counters and latency at <http://localhost:8080/actuator/prometheus>, and
+   interactive API documentation at <http://localhost:8080/swagger-ui.html>.
 4. Start the frontend separately:
 
    ```sh
@@ -53,10 +58,19 @@ com.linkly
 │   └── util         refresh-token hashing
 ├── common
 │   └── security     shared Spring Security configuration and handlers
-└── link
-    ├── Link.java          link database model
-    ├── LinkRepository.java link database access
-    └── idgen              short-code generation
+├── link
+│   ├── controller   link HTTP endpoints
+│   ├── dto          create, update, and response data
+│   ├── entity       Link JPA model
+│   ├── exception    link errors and ProblemDetail mapping
+│   ├── repository   owner-scoped database access
+│   ├── service      create, list, update, and delete use cases
+│   ├── validation   URL and alias checks
+│   └── idgen        short-code generation
+└── redirect
+    ├── cache        Caffeine cache entries and configuration
+    ├── controller   public short-link redirects
+    └── service      Caffeine -> Redis -> PostgreSQL lookup
 ```
 
 `controller` handles HTTP, `service` contains use-case logic, `repository` reads and

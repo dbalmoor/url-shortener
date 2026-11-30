@@ -37,6 +37,7 @@ services:
       ID_SCRAMBLE_KEY: ${ID_SCRAMBLE_KEY:-}
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env to a random value of at least 32 bytes}
       CORS_ALLOWED_ORIGIN: ${CORS_ALLOWED_ORIGIN:-http://localhost:5173}
+      LINKLY_PUBLIC_HOST: ${LINKLY_PUBLIC_HOST:-localhost}
     ports:
       - "8080:8080"
     depends_on:

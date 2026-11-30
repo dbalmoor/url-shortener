@@ -1,4 +1,4 @@
-package com.linkly.link;
+package com.linkly.link.entity;
 
 import com.linkly.auth.entity.User;
 import com.linkly.link.idgen.GeneratedLinkId;
@@ -88,5 +88,16 @@ public class Link {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public void update(String longUrl, Instant expiresAt, boolean enabled) {
+        this.longUrl = longUrl;
+        this.expiresAt = expiresAt;
+        this.enabled = enabled;
+    }
+
+    public void softDelete(Instant deletedAt) {
+        this.deletedAt = deletedAt;
+        this.enabled = false;
     }
 }

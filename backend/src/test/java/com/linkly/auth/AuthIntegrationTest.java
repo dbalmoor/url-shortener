@@ -85,7 +85,8 @@ class AuthIntegrationTest {
         assertNotEquals(tokens.accessToken(), tokens.refreshToken());
         assertTrue(tokens.refreshToken().length() >= 40);
         mockMvc.perform(get("/api/links").header("Authorization", "Bearer " + tokens.accessToken()))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content").isEmpty());
         assertEquals(64, jdbcTemplate.queryForObject(
                 "SELECT length(token_hash) FROM refresh_tokens WHERE user_id = "
                         + "(SELECT id FROM users WHERE email = ?)",

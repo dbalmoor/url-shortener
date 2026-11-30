@@ -15,3 +15,5 @@ frontend/.vite/
 Thumbs.db
 .idea/
 .vscode/
+
+prompt.md

@@ -22,11 +22,16 @@ public class LinkIdGenerator {
 
     public GeneratedLinkId next() {
         BigInteger multiplier = parseAndValidateMultiplier(configuredScrambleKey);
+        long sequenceValue = nextId();
+        return new GeneratedLinkId(sequenceValue, codeFor(sequenceValue, multiplier));
+    }
+
+    public long nextId() {
         Long sequenceValue = jdbcTemplate.queryForObject("SELECT nextval('link_id_seq')", Long.class);
         if (sequenceValue == null) {
             throw new IllegalStateException("PostgreSQL did not return a link ID");
         }
-        return new GeneratedLinkId(sequenceValue, codeFor(sequenceValue, multiplier));
+        return sequenceValue;
     }
 
     static String codeFor(long sequenceValue, BigInteger multiplier) {

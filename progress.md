@@ -30,7 +30,7 @@ source of truth.
   Testcontainers. Flyway V2 and Hibernate validation were separately verified
   through the Compose backend.
 
-### M2 — Authentication (implemented; integration-test verification pending)
+### M2 — Authentication (implemented; integration tests verified)
 
 - Added registration/login/refresh/logout endpoints, request/response DTOs,
   BCrypt, HS256 JWT access tokens (15 minutes), 30-day refresh tokens stored only
@@ -42,12 +42,70 @@ source of truth.
 - Auth code is organized under `auth/controller`, `dto`, `entity`, `exception`,
   `jwt`, `repository`, `security`, `service`, and `util`; shared security config
   is under `common/security`.
-- `mvn -B clean verify` passed, but all 7 Testcontainers integration tests were
-  skipped because Testcontainers cannot detect Docker Desktop. Live Compose
-  smoke tests passed for registration/login, wrong password, expired JWT,
-  refresh rotation/reuse, per-user revocation isolation, logout, and Swagger.
+- Initial verification skipped the 6 auth Testcontainers tests; they now run and
+  pass with Testcontainers 1.21.4. Live Compose smoke tests also passed for
+  registration/login, wrong password, expired JWT, refresh rotation/reuse,
+  per-user revocation isolation, logout, and Swagger.
 - A Hibernate/PostgreSQL `CHAR(64)` mapping mismatch was fixed with
   `@JdbcTypeCode(SqlTypes.CHAR)`.
+
+### M3 — Create and manage links (implemented; integration tests verified)
+
+- Added owner-scoped create, list/search/pagination, detail, PATCH update, and
+  soft-delete endpoints under `/api/links`, all requiring the M2 access token.
+- Generated codes use `link_id_seq`; custom aliases consume only the sequence ID.
+  The unique database constraint decides alias races and conflicts return 409.
+- Added URL validation for HTTP(S), valid syntax/host, length <= 2048, Linkly's
+  configured host (default localhost), and resolved loopback/private/link-local
+  addresses. Added custom-alias format and reserved-word validation.
+- PATCH semantics: omitted field preserves existing value; `expiresAt: null`
+  clears expiry; non-null timestamps must be in the future. Soft-deleted links
+  are hidden from management endpoints while their code remains reserved.
+- Added unit tests for alias and URL validation and Testcontainers integration
+  coverage for CRUD, ownership, paging/search/sort, expiry, reserved aliases,
+  uniqueness and 50 concurrent creates.
+- Initial M3 verification with Testcontainers 1.21.3 skipped Docker-backed tests.
+- Live isolated Compose smoke tests passed for generated/custom codes, duplicate
+  alias 409, paging/search, foreign-owner 404, explicit-null expiry clearing,
+  soft delete, health, and Swagger. A separate live 50-request race produced one
+  201 and 49 409 responses. The isolated test stack and its temporary volume
+  were removed; the existing project database volume was not touched.
+
+### M4 — Redirects with two-level cache (implemented; integration tests verified)
+
+- Added public `GET /{code}` redirects: 302 for active links, 404 for unknown
+  codes, and 410 for expired, disabled, or soft-deleted links. Error responses
+  use RFC 7807 ProblemDetail.
+- Implemented cache-aside lookup in `redirect`: Caffeine L1 (10,000 entries,
+  active TTL 60 seconds, negative TTL 30 seconds), Redis L2 (one-hour active
+  TTL, 30-second negative TTL), then PostgreSQL. Caffeine's atomic `get`
+  coalesces concurrent loads for the same uncached code.
+- Cache entries contain the destination, expiry, enabled flag, and deletion
+  timestamp. Expiry/state checks occur after cache lookup. Link update/delete
+  evict both levels only after the database transaction commits. Creation also
+  evicts a negative entry, so a recently missed custom alias works immediately.
+- Added Micrometer `cache.hit{level=l1|l2}`, `cache.miss`, and
+  `redirect.latency` metrics, exposed at `/actuator/prometheus`.
+- Added Testcontainers Redis and integration tests for cache miss, L1 hit, L2
+  hit, unknown-code negative cache, expiry, disabled/deleted links, update
+  invalidation, and Prometheus metric output.
+- Updated README setup/package structure and metrics endpoint documentation.
+- Verified with JDK 25: `mvn -B -ntp clean verify` passed; 34 tests run, 0
+  failures, 0 errors, 0 skipped. The link integration class starts PostgreSQL
+  and Redis containers.
+
+### Testcontainers resolution
+
+- Pinned Testcontainers to 1.21.4 in `backend/pom.xml`. Version 1.21.3 could not
+  detect Docker Desktop on this Windows machine; 1.21.4 connected and ran tests.
+- Updated the M2 auth integration assertion for `GET /api/links`: M3 implements
+  the route, so an authenticated request now correctly returns an empty 200
+  response rather than the old expected 404.
+- The final M4 verification passed with 34 tests run, 0 failures, 0 errors, and
+  0 skipped. The Docker-backed auth, migration, and link integration tests all
+  executed.
+- The Flyway Maven metadata 401 warning may still appear; it did not prevent the
+  build or tests.
 
 ## Local setup reminders
 
@@ -58,15 +116,17 @@ source of truth.
   values private; do not put them in this file or paste them into chat.
 - Keep `ID_SCRAMBLE_KEY` stable. It must be a positive odd integer not divisible
   by 31. Do not copy a public/example key into deployment.
-- The backend has previously been stopped after smoke testing. Check
-  `docker compose ps` before assuming it is running.
-- Testcontainers issue is environmental: Docker Desktop's engine/API metadata is
-  not recognized by the current Testcontainers client. `mvn verify` can therefore
-  pass while integration tests are skipped; inspect the test summary.
+- Check `docker compose ps` before assuming the backend is running. The last M3
+  isolated validation backend has been removed.
+- Testcontainers 1.21.4 successfully connects to the current Docker Desktop
+  setup. Confirm the test summary shows zero skipped tests; do not treat
+  `BUILD SUCCESS` alone as proof that integration tests executed.
 
 ## Current working tree
 
 - Milestone changes are uncommitted. Preserve all existing edits and user changes;
   do not reset or discard files.
-- The current task is documenting progress. Next implementation milestone is M3
-  only after the user explicitly says "next" and approves its plan.
+- M0-M4 changes are uncommitted. Preserve all existing edits and user changes;
+  do not reset or discard files.
+- The next implementation milestone is M5 only after the user explicitly says
+  "next" and approves its plan.
