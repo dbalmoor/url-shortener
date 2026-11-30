@@ -6,8 +6,9 @@ Linkly is a URL shortener with per-user link management and click analytics.
 
 Requirements: Docker Compose, Java 21, Maven, and Node.js.
 
-1. Copy `.env.example` to `.env`, set a local `POSTGRES_PASSWORD`, and generate a
-   private JWT secret with at least 32 random bytes. For example, in PowerShell:
+1. Copy `.env.example` to `.env`, set a local `POSTGRES_PASSWORD`, and generate
+   private values for `JWT_SECRET` and `IP_HASH_SALT` with at least 32 random
+   bytes each. For example, in PowerShell, run this once for each value:
 
    ```powershell
    $bytes = New-Object byte[] 32
@@ -15,9 +16,11 @@ Requirements: Docker Compose, Java 21, Maven, and Node.js.
    [Convert]::ToBase64String($bytes)
    ```
 
-   Put the generated value in `JWT_SECRET`. Keep `ID_SCRAMBLE_KEY` stable across
-   restarts; when link ID generation is used, it must be a positive odd integer not
-   divisible by 31. Do not use the example values as production secrets.
+   Put the generated values in `JWT_SECRET` and `IP_HASH_SALT`; keep the IP salt
+   stable to preserve consistent privacy-protected analytics. Keep
+   `ID_SCRAMBLE_KEY` stable across restarts; when link ID generation is used, it
+   must be a positive odd integer not divisible by 31. Do not use example values
+   as production secrets.
    `LINKLY_PUBLIC_HOST` defaults to `localhost`; set it to the deployed short-link
    hostname before accepting links in production.
 2. Start the backend and its dependencies:
@@ -56,6 +59,12 @@ com.linkly
 │   ├── security     authenticated principal
 │   ├── service      registration, login, refresh, logout
 │   └── util         refresh-token hashing
+├── analytics
+│   ├── controller   owner-scoped click statistics endpoint
+│   ├── dto          analytics response data
+│   ├── entity       queued click and browser/device values
+│   ├── repository   daily rollup queries
+│   └── service      async capture, batch writer, rollups, and stats
 ├── common
 │   └── security     shared Spring Security configuration and handlers
 ├── link
@@ -70,7 +79,7 @@ com.linkly
 └── redirect
     ├── cache        Caffeine cache entries and configuration
     ├── controller   public short-link redirects
-    └── service      Caffeine -> Redis -> PostgreSQL lookup
+    └── service      Caffeine -> Redis -> PostgreSQL lookup and event capture
 ```
 
 `controller` handles HTTP, `service` contains use-case logic, `repository` reads and

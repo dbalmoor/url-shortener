@@ -45,6 +45,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 class AuthIntegrationTest {
 
     private static final String JWT_SECRET = randomJwtSecret();
+    private static final String IP_HASH_SALT = randomJwtSecret();
 
     @Container
     private static final PostgreSQLContainer<?> POSTGRES =
@@ -57,6 +58,7 @@ class AuthIntegrationTest {
         registry.add("spring.datasource.password", POSTGRES::getPassword);
         registry.add("linkly.id.scramble-key", () -> "12345678901234567");
         registry.add("linkly.auth.jwt-secret", () -> JWT_SECRET);
+        registry.add("linkly.analytics.ip-hash-salt", () -> IP_HASH_SALT);
     }
 
     @Autowired

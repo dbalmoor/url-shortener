@@ -20,7 +20,7 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 @Service
 public class RedirectService {
 
-    private static final String REDIS_KEY_PREFIX = "link:";
+    private static final String REDIS_KEY_PREFIX = "link:v2:";
     private static final String MISSING_MARKER = "__MISSING__";
     private static final Duration REDIS_TTL = Duration.ofHours(1);
     private static final Duration NEGATIVE_TTL = Duration.ofSeconds(30);
@@ -84,6 +84,7 @@ public class RedirectService {
         Link entity = link.get();
         RedirectCacheEntry entry = new RedirectCacheEntry(
                 true,
+                entity.getId(),
                 entity.getLongUrl(),
                 entity.getExpiresAt(),
                 entity.isEnabled(),

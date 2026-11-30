@@ -30,6 +30,8 @@ linkly:
     refresh-token-ttl: P30D
   id:
     scramble-key: ${ID_SCRAMBLE_KEY:}
+  analytics:
+    ip-hash-salt: ${IP_HASH_SALT:}
 
 management:
   endpoints:

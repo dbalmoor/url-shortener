@@ -22,6 +22,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 class DatabaseMigrationTest {
 
     private static final String JWT_SECRET = randomJwtSecret();
+    private static final String IP_HASH_SALT = randomJwtSecret();
 
     @Container
     private static final PostgreSQLContainer<?> POSTGRES =
@@ -34,6 +35,7 @@ class DatabaseMigrationTest {
         registry.add("spring.datasource.password", POSTGRES::getPassword);
         registry.add("linkly.id.scramble-key", () -> "12345678901234567");
         registry.add("linkly.auth.jwt-secret", () -> JWT_SECRET);
+        registry.add("linkly.analytics.ip-hash-salt", () -> IP_HASH_SALT);
     }
 
     @Autowired
@@ -44,14 +46,21 @@ class DatabaseMigrationTest {
 
     @Test
     void flywayCreatesCoreTablesAndGeneratorUsesTheLinkSequence() {
-        assertEquals(2, jdbcTemplate.queryForObject(
+        assertEquals(3, jdbcTemplate.queryForObject(
                 "SELECT version::integer FROM flyway_schema_history WHERE success ORDER BY installed_rank DESC LIMIT 1",
                 Integer.class));
         assertNotNull(jdbcTemplate.queryForObject("SELECT to_regclass('public.users')", String.class));
         assertNotNull(jdbcTemplate.queryForObject("SELECT to_regclass('public.links')", String.class));
         assertNotNull(jdbcTemplate.queryForObject("SELECT to_regclass('public.click_events')", String.class));
         assertNotNull(jdbcTemplate.queryForObject("SELECT to_regclass('public.link_daily_stats')", String.class));
+        assertNotNull(jdbcTemplate.queryForObject("SELECT to_regclass('public.idx_clicks_time')", String.class));
         assertNotNull(jdbcTemplate.queryForObject("SELECT to_regclass('public.refresh_tokens')", String.class));
+        assertNotNull(jdbcTemplate.queryForObject(
+                "SELECT to_regclass('public.link_daily_referrer_stats')", String.class));
+        assertNotNull(jdbcTemplate.queryForObject(
+                "SELECT to_regclass('public.link_daily_browser_stats')", String.class));
+        assertNotNull(jdbcTemplate.queryForObject(
+                "SELECT to_regclass('public.link_daily_device_stats')", String.class));
 
         GeneratedLinkId generatedId = linkIdGenerator.next();
 

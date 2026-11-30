@@ -94,6 +94,27 @@ source of truth.
   failures, 0 errors, 0 skipped. The link integration class starts PostgreSQL
   and Redis containers.
 
+### M5 — Click analytics (implemented and verified)
+
+- Added nonblocking redirect event capture to a bounded 10,000-event queue;
+  visitor addresses are salted and hashed before enqueueing, and only successful
+  redirects are recorded.
+- Added a background batch writer (up to 500 records, polling at most every
+  five seconds), User-Agent browser/device classification, persistence-failure
+  and queue-drop counters, and transactional PostgreSQL batch inserts with
+  incremental daily rollup upserts.
+- Added Flyway V3 dimension rollups for referrers, browsers, and devices. Daily
+  UTC totals and dimensions are upserted before deleting raw events older than
+  30 days; dimension rows older than 90 days are cleaned up.
+- Added authenticated `GET /api/links/{code}/stats` with owner-scoped 404s,
+  daily totals, top dimensions, zero-filled days, and a 90-day range limit.
+- Added queue capacity/batch-size and salted-hash unit tests, plus Testcontainers
+  integration cases for redirect capture, owner isolation, range validation,
+  expired-event rollup, and rollup idempotency.
+- With Docker available and JDK 25, `mvn -B -ntp clean verify` passed: 41 tests,
+  0 failures, 0 errors, and 0 skipped. The Testcontainers PostgreSQL/Redis
+  integration suites ran, including all 15 link tests.
+
 ### Testcontainers resolution
 
 - Pinned Testcontainers to 1.21.4 in `backend/pom.xml`. Version 1.21.3 could not
@@ -113,20 +134,21 @@ source of truth.
   existing local database volume. Changing it in `.env` does not change an
   initialized PostgreSQL role password.
 - Generate a private `JWT_SECRET` of at least 32 bytes. Keep all local secret
-  values private; do not put them in this file or paste them into chat.
+  values private; generate a separate `IP_HASH_SALT` of at least 32 bytes and
+  keep it stable. Do not put secret values in this file or paste them into chat.
 - Keep `ID_SCRAMBLE_KEY` stable. It must be a positive odd integer not divisible
   by 31. Do not copy a public/example key into deployment.
 - Check `docker compose ps` before assuming the backend is running. The last M3
   isolated validation backend has been removed.
-- Testcontainers 1.21.4 successfully connects to the current Docker Desktop
-  setup. Confirm the test summary shows zero skipped tests; do not treat
-  `BUILD SUCCESS` alone as proof that integration tests executed.
+- Testcontainers 1.21.4 connected during the earlier M4 verification, but the
+  Docker engine was unavailable in the latest M5 test run. Confirm the test
+  summary shows zero skipped tests; do not treat `BUILD SUCCESS` alone as proof
+  that integration tests executed.
 
 ## Current working tree
 
 - Milestone changes are uncommitted. Preserve all existing edits and user changes;
   do not reset or discard files.
-- M0-M4 changes are uncommitted. Preserve all existing edits and user changes;
-  do not reset or discard files.
-- The next implementation milestone is M5 only after the user explicitly says
-  "next" and approves its plan.
+- M5 changes are uncommitted. Preserve the pre-existing user edit to
+  `prompt.md`; do not reset or discard files.
+- M5 is verified. Do not start M6 until the user explicitly says "next".

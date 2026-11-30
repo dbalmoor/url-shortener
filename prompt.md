@@ -146,7 +146,7 @@ Milestone M5. Implement the click pipeline in design.md section 6: bounded
 ArrayBlockingQueue, a writer thread doing batch inserts (500 events or 5 s), drop-on-full
 with a `clicks.dropped` counter, daily rollup job, 30-day cleanup, and
 GET /api/links/{code}/stats. Hash IPs with a salt, never store raw IPs.
-✍ I will write the batch writer's drain loop and the rollup SQL.
+write the batch writer's drain loop and the rollup SQL.
 Tests: events are persisted in batches, queue-full drops without blocking, rollup is
 idempotent (running twice does not double count). Done when: clicking a link updates stats
 within 10 seconds.
@@ -155,7 +155,7 @@ within 10 seconds.
 ### M6: Rate limiting
 ```
 Milestone M6. Add Bucket4j rate limits per design.md section 8 (link creation, login,
-register; not redirects). Return 429 with Retry-After. ✍ I will write the key
+register; not redirects). Return 429 with Retry-After. write the key
 resolution (user id vs IP) and the bucket configuration. Tests: limit reached returns 429,
 a different user is unaffected, bucket refills after the window.
 Done when: tests pass and metrics count rejected requests.
@@ -167,7 +167,7 @@ Milestone M7. Build the React pages in design.md section 10: Login, Register, Da
 (table with pagination, sort, search), Create-link modal, Link details with a Recharts
 line chart and referrer table, 404. Use TanStack Query, a typed API client, and handle
 loading, empty and error states. Add a "waking up the server" message when the first API
-call takes more than 3 seconds. ✍ I will write the API client's token refresh handling.
+call takes more than 3 seconds. write the API client's token refresh handling.
 Done when: I can register, create a link, open it and see its stats chart.
 ```
 

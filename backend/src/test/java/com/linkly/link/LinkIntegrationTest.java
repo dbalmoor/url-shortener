@@ -1,7 +1,9 @@
 package com.linkly.link;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -9,7 +11,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import static org.hamcrest.Matchers.nullValue;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -17,6 +18,7 @@ import com.github.benmanes.caffeine.cache.Cache;
 import com.linkly.auth.dto.AuthTokens;
 import com.linkly.auth.dto.LoginRequest;
 import com.linkly.auth.dto.RegisterRequest;
+import com.linkly.analytics.service.AnalyticsRollupService;
 import com.linkly.link.dto.CreateLinkRequest;
 import com.linkly.redirect.cache.RedirectCacheEntry;
 import io.jsonwebtoken.Jwts;
@@ -25,6 +27,9 @@ import io.micrometer.core.instrument.MeterRegistry;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
@@ -58,6 +63,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 class LinkIntegrationTest {
 
     private static final String JWT_SECRET = randomJwtSecret();
+    private static final String IP_HASH_SALT = randomJwtSecret();
     private static final String PASSWORD = "correct-horse-battery";
 
     @Container
@@ -77,6 +83,7 @@ class LinkIntegrationTest {
         registry.add("spring.data.redis.port", () -> REDIS.getMappedPort(6379));
         registry.add("linkly.id.scramble-key", () -> "12345678901234567");
         registry.add("linkly.auth.jwt-secret", () -> JWT_SECRET);
+        registry.add("linkly.analytics.ip-hash-salt", () -> IP_HASH_SALT);
         registry.add("linkly.link.own-host", () -> "localhost");
     }
 
@@ -91,6 +98,9 @@ class LinkIntegrationTest {
 
     @Autowired
     private MeterRegistry meterRegistry;
+
+    @Autowired
+    private AnalyticsRollupService analyticsRollupService;
 
     @Autowired
     @Qualifier("redirectL1Cache")
@@ -387,6 +397,114 @@ class LinkIntegrationTest {
                         .string("Location", "https://example.com/after-update"));
     }
 
+    @Test
+    void recordsRedirectClicksAndReturnsOwnerScopedNinetyDayAnalytics() throws Exception {
+        String ownerToken = tokenFor(uniqueEmail());
+        String otherToken = tokenFor(uniqueEmail());
+        String code = createdCode(ownerToken, "https://8.8.8.8/analytics", "analytics-link");
+        LocalDate today = LocalDate.now(ZoneOffset.UTC);
+
+        for (int click = 0; click < 2; click++) {
+            mockMvc.perform(get("/{code}", code)
+                            .with(request -> {
+                                request.setRemoteAddr("203.0.113.17");
+                                return request;
+                            })
+                            .header("Referer", "https://example.org/source")
+                            .header(
+                                    "User-Agent",
+                                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                                            + "AppleWebKit/537.36 (KHTML, like Gecko) "
+                                            + "Chrome/120.0.0.0 Safari/537.36"))
+                    .andExpect(status().isFound());
+        }
+
+        long linkId = jdbcTemplate.queryForObject("SELECT id FROM links WHERE code = ?", Long.class, code);
+        awaitClickCount(linkId, 2);
+        String storedIpHash = jdbcTemplate.queryForObject(
+                "SELECT ip_hash FROM click_events WHERE link_id = ? ORDER BY id LIMIT 1", String.class, linkId);
+        assertEquals(64, storedIpHash.length());
+        assertNotEquals("203.0.113.17", storedIpHash);
+        assertEquals(
+                0,
+                jdbcTemplate.queryForObject(
+                        "SELECT count(*) FROM click_events WHERE link_id = ? AND ip_hash = ?",
+                        Integer.class,
+                        linkId,
+                        "203.0.113.17"));
+
+        mockMvc.perform(get("/api/links/{code}/stats", code)
+                        .header("Authorization", bearer(ownerToken))
+                        .param("from", today.toString())
+                        .param("to", today.toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.from").value(today.toString()))
+                .andExpect(jsonPath("$.to").value(today.toString()))
+                .andExpect(jsonPath("$.totalClicks").value(2))
+                .andExpect(jsonPath("$.daily[0].clicks").value(2))
+                .andExpect(jsonPath("$.referrers[0].name").value("https://example.org/source"))
+                .andExpect(jsonPath("$.referrers[0].clicks").value(2))
+                .andExpect(jsonPath("$.browsers").isNotEmpty())
+                .andExpect(jsonPath("$.devices").isNotEmpty());
+
+        mockMvc.perform(get("/api/links/{code}/stats", code)
+                        .header("Authorization", bearer(otherToken)))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404));
+
+        mockMvc.perform(get("/api/links/{code}/stats", code)
+                        .header("Authorization", bearer(ownerToken))
+                        .param("from", today.minusDays(90).toString())
+                        .param("to", today.toString()))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void rollsUpExpiredEventsBeforeDeletingThemAndIsIdempotent() throws Exception {
+        String token = tokenFor(uniqueEmail());
+        String code = createdCode(token, "https://8.8.8.8/old-analytics", "old-analytics");
+        long linkId = jdbcTemplate.queryForObject("SELECT id FROM links WHERE code = ?", Long.class, code);
+        LocalDate oldDay = LocalDate.now(ZoneOffset.UTC).minusDays(45);
+        Instant clickedAt = oldDay.atTime(12, 0).toInstant(ZoneOffset.UTC);
+        jdbcTemplate.update(
+                """
+                INSERT INTO click_events (link_id, clicked_at, ip_hash, referrer, browser, device)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                linkId,
+                OffsetDateTime.ofInstant(clickedAt, ZoneOffset.UTC),
+                "a".repeat(64),
+                "https://old.example/",
+                "Firefox",
+                "desktop");
+
+        assertEquals(1, analyticsRollupService.rollupAndDeleteExpiredEvents());
+        assertEquals(0, analyticsRollupService.rollupAndDeleteExpiredEvents());
+        assertEquals(
+                1L,
+                jdbcTemplate.queryForObject(
+                        "SELECT clicks FROM link_daily_stats WHERE link_id = ? AND day = ?",
+                        Long.class,
+                        linkId,
+                        java.sql.Date.valueOf(oldDay)));
+        assertEquals(
+                1L,
+                jdbcTemplate.queryForObject(
+                        """
+                        SELECT clicks FROM link_daily_referrer_stats
+                        WHERE link_id = ? AND day = ? AND referrer = ?
+                        """,
+                        Long.class,
+                        linkId,
+                        java.sql.Date.valueOf(oldDay),
+                        "https://old.example/"));
+        assertEquals(
+                0,
+                jdbcTemplate.queryForObject(
+                        "SELECT count(*) FROM click_events WHERE link_id = ?", Integer.class, linkId));
+    }
+
     private String createdCode(String token, String longUrl, String alias) throws Exception {
         return createdCode(token, longUrl, alias, null);
     }
@@ -438,5 +556,21 @@ class LinkIntegrationTest {
         byte[] secret = new byte[32];
         new SecureRandom().nextBytes(secret);
         return Base64.getEncoder().encodeToString(secret);
+    }
+
+    private void awaitClickCount(long linkId, int expectedCount) throws InterruptedException {
+        long deadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(10);
+        while (System.nanoTime() < deadline) {
+            Integer count = jdbcTemplate.queryForObject(
+                    "SELECT count(*) FROM click_events WHERE link_id = ?", Integer.class, linkId);
+            if (count != null && count == expectedCount) {
+                return;
+            }
+            Thread.sleep(25);
+        }
+        assertEquals(
+                expectedCount,
+                jdbcTemplate.queryForObject(
+                        "SELECT count(*) FROM click_events WHERE link_id = ?", Integer.class, linkId));
     }
 }
