@@ -1,0 +1,133 @@
+{
+  "planHash": "65a3dc3f25b9068e2e9f5ecc92e38f7f73c55a1b2c91d14f92104b4f7e88c9c4",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-01T01:22:07.3530770Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 13482,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "frontend-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E frontend@0.0.0 build\r\n\u003E tsc -b \u0026\u0026 vite build\r\n\r\n\u001B[36mvite v8.3.5 \u001B[32mbuilding client environment for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u2713 680 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\ndist/index.html                            0.56 kB \u2502 gzip:   0.33 kB\r\ndist/assets/index-DJGVoSsf.css            40.67 kB \u2502 gzip:   7.85 kB\r\ndist/assets/index-D1fcWpEg.js            333.56 kB \u2502 gzip: 102.44 kB\r\ndist/assets/LinkDetailsPage-BbsDjSGF.js  423.39 kB \u2502 gzip: 120.00 kB\r\n\r\n\u001B[32m\u2713 built in 637ms\u001B[39m\r\n",
+        "durationMs": 4265
+      },
+      {
+        "name": "frontend-lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E frontend@0.0.0 lint\r\n\u003E oxlint\r\n\r\n",
+        "durationMs": 5665
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E frontend@0.0.0 test:evidence\r\n\u003E vitest run --reporter=verbose --reporter=junit --outputFile=test-evidence/m7-vitest.xml\r\n\r\n\r\n RUN  v5.1.2 F:/PROJECTS/git/url-shortener/frontend\r\n\r\n \u2713 src/lib/api.test.ts \u003E API client token refresh \u003E refreshes once for concurrent unauthorized requests and retries both with the rotated access token 16ms\r\n \u2713 src/lib/api.test.ts \u003E API client token refresh \u003E clears the session and surfaces the API problem when refresh is rejected 4ms\r\n \u2713 src/pages/NotFoundPage.test.tsx \u003E not found page \u003E offers a clear way back to Linkly 109ms\r\n \u2713 src/pages/DashboardPage.test.tsx \u003E dashboard \u003E renders the link ledger and loaded link data 241ms\r\n \u2713 src/pages/DashboardPage.test.tsx \u003E dashboard \u003E shows a useful empty state for a new account 62ms\r\n \u2713 src/pages/AuthPages.test.tsx \u003E authentication forms \u003E shows field-level errors for malformed login credentials without calling the API 575ms\r\nstderr | src/pages/LinkDetailsPage.test.tsx \u003E link details \u003E shows click activity and referrers from the typed stats response\r\nThe width(0) and height(0) of chart should be greater than 0,\r\n       please check the style of container, or the props width(100%) and height(100%),\r\n       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the\r\n       height and width.\r\n\r\n \u2713 src/pages/LinkDetailsPage.test.tsx \u003E link details \u003E shows click activity and referrers from the typed stats response 205ms\r\n \u2713 src/pages/LinkDetailsPage.test.tsx \u003E link details \u003E shows an honest empty state when analytics have no clicks 32ms\r\n \u2713 src/pages/DashboardPage.test.tsx \u003E dashboard \u003E opens the create dialog and validates URL protocol before submitting 520ms\r\n \u2713 src/pages/AuthPages.test.tsx \u003E authentication forms \u003E enforces the API password minimum before registering 451ms\r\n \u2713 src/pages/DashboardPage.test.tsx \u003E dashboard \u003E debounces search and requests the matching page 505ms\r\n \u2713 src/pages/AuthPages.test.tsx \u003E authentication forms \u003E renders the server-provided registration error as a readable alert 681ms\r\n\r\n Test Files  5 passed (5)\r\n      Tests  12 passed (12)\r\n   Start at  06:52:00\r\n   Duration  3.74s (environment 44%, tests 28%, setup 13%, import 11%, transform 4%)\r\n\r\nJUNIT report written to F:/PROJECTS/git/url-shortener/frontend/test-evidence/m7-vitest.xml\r\n",
+        "durationMs": 5718,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 12,
+          "testsPassed": 12,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "register-route-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\n    \u003Cmeta name=\u0022theme-color\u0022 content=\u0022#10120f\u0022 /\u003E\n    \u003Cmeta name=\u0022description\u0022 content=\u0022Linkly \u2014 a quieter, clearer way to manage your links.\u0022 /\u003E\n    \u003Ctitle\u003ELinkly \u2014 Link intelligence\u003C/title\u003E\n  \u003C/head\u003E\n  \u003Cbody\u003E\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.tsx\u0022\u003E\u003C/script\u003E\n  \u003C/body\u003E\n\u003C/html\u003E\n\n--- server output ---\n\r\n\u003E frontend@0.0.0 dev\r\n\u003E vite\r\n\r\n\r\n  \u001B[32m\u001B[1mVITE\u001B[22m v8.3.5\u001B[39m  \u001B[2mready in \u001B[0m\u001B[1m717\u001B[22m\u001B[2m\u001B[0m ms\u001B[22m\r\n\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://localhost:\u001B[1m5173\u001B[22m/\u001B[39m\r\n\u001B[2m  \u001B[32m\u279C\u001B[39m  \u001B[1mNetwork\u001B[22m\u001B[2m: use \u001B[22m\u001B[1m--host\u001B[22m\u001B[2m to expose\u001B[22m\r\n",
+        "durationMs": 2135
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "ci"
+        ],
+        "cwd": "F:\\PROJECTS\\git\\url-shortener\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "frontend-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "F:\\PROJECTS\\git\\url-shortener\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "frontend-lint",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "F:\\PROJECTS\\git\\url-shortener\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "test:evidence"
+        ],
+        "cwd": "F:\\PROJECTS\\git\\url-shortener\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "register-route-200",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "dev"
+        ],
+        "cwd": "F:\\PROJECTS\\git\\url-shortener\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

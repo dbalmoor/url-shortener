@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="8" failures="0" errors="0" time="3.0810599">
+    <testsuite name="src/lib/api.test.ts" timestamp="2026-12-01T01:08:16.341Z" hostname="LAPTOP-U4B8SAVF" tests="2" failures="0" errors="0" skipped="0" time="0.0208081">
+        <testcase classname="src/lib/api.test.ts" name="API client token refresh &gt; refreshes once for concurrent unauthorized requests and retries both with the rotated access token" time="0.0144883">
+        </testcase>
+        <testcase classname="src/lib/api.test.ts" name="API client token refresh &gt; clears the session and surfaces the API problem when refresh is rejected" time="0.0034088">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/AuthPages.test.tsx" timestamp="2026-12-01T01:08:16.350Z" hostname="LAPTOP-U4B8SAVF" tests="3" failures="0" errors="0" skipped="0" time="1.7632364">
+        <testcase classname="src/pages/AuthPages.test.tsx" name="authentication forms &gt; shows field-level errors for malformed login credentials without calling the API" time="0.5192705">
+        </testcase>
+        <testcase classname="src/pages/AuthPages.test.tsx" name="authentication forms &gt; enforces the API password minimum before registering" time="0.5152711">
+        </testcase>
+        <testcase classname="src/pages/AuthPages.test.tsx" name="authentication forms &gt; renders the server-provided registration error as a readable alert" time="0.7258121">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/DashboardPage.test.tsx" timestamp="2026-12-01T01:08:16.352Z" hostname="LAPTOP-U4B8SAVF" tests="3" failures="0" errors="0" skipped="0" time="1.2970154">
+        <testcase classname="src/pages/DashboardPage.test.tsx" name="dashboard &gt; renders the link ledger and loaded link data" time="0.2351417">
+        </testcase>
+        <testcase classname="src/pages/DashboardPage.test.tsx" name="dashboard &gt; opens the create dialog and validates URL protocol before submitting" time="0.5199632">
+        </testcase>
+        <testcase classname="src/pages/DashboardPage.test.tsx" name="dashboard &gt; debounces search and requests the matching page" time="0.5391813">
+        </testcase>
+    </testsuite>
+</testsuites>

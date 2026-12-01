@@ -1,0 +1,748 @@
+
+> frontend@0.0.0 test:evidence
+> vitest run --reporter=verbose --reporter=junit --outputFile=test-evidence/m7-vitest.xml
+
+
+ RUN  v5.1.2 F:/PROJECTS/git/url-shortener/frontend
+
+ ✓ src/lib/api.test.ts > API client token refresh > refreshes once for concurrent unauthorized requests and retries both with the rotated access token 17ms
+ ✓ src/lib/api.test.ts > API client token refresh > clears the session and surfaces the API problem when refresh is rejected 5ms
+ × src/pages/DashboardPage.test.tsx > dashboard > renders the link ledger and loaded link data 176ms
+   → Found multiple elements with the text: 18
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<p
+  class="mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper"
+>
+  18
+</p>
+
+Ignored nodes: comments, script, style
+<td
+  class="mono px-3 py-4 text-right text-xs text-paper/80"
+>
+  18
+</td>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="animate-rise-in"
+    >
+      <div
+        class="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <div>
+          <p
+            class="mono text-[10px] uppercase tracking-[0.2em] text-lime"
+          >
+            Your workspace / 01
+          </p>
+          <h1
+            class="mt-3 text-4xl font-semibold tracking-[-0.07em] text-paper sm:text-[48px]"
+          >
+            The link ledger
+            <span
+              class="text-lime"
+            >
+              .
+            </span>
+          </h1>
+          <p
+            class="mt-2 max-w-lg text-sm leading-6 text-muted"
+          >
+            A small collection of links with a lot to say about where they go.
+          </p>
+        </div>
+        <button
+          class="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="17"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.7"
+            viewBox="0 0 24 24"
+            width="17"
+          >
+            <path
+              d="M12 5v14M5 12h14"
+            />
+          </svg>
+          Create link
+        </button>
+      </div>
+      <section
+        class="mb-6 grid gap-3 sm:grid-cols-3"
+      >
+        <div
+          class="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 p-5"
+        >
+          <span
+            class="absolute -right-4 -top-8 h-24 w-24 rounded-full bg-lime/[0.08] blur-2xl"
+          />
+          <p
+            class="relative text-[11px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            Links in this view
+          </p>
+          <p
+            class="relative mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper"
+          >
+            1
+          </p>
+          <span
+            class="relative mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="12"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              viewBox="0 0 24 24"
+              width="12"
+            >
+              <path
+                d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71"
+              />
+              <path
+                d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"
+              />
+            </svg>
+             Your owned short links
+          </span>
+        </div>
+        <div
+          class="rounded-2xl border border-white/[0.07] bg-ink-900 p-5"
+        >
+          <p
+            class="text-[11px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            Clicks in this page
+          </p>
+          <p
+            class="mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper"
+          >
+            18
+          </p>
+          <span
+            class="mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="12"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              viewBox="0 0 24 24"
+              width="12"
+            >
+              <path
+                d="m3 17 6-6 4 4 8-8"
+              />
+              <path
+                d="M15 7h6v6"
+              />
+            </svg>
+             Open a link for the full picture
+          </span>
+        </div>
+        <div
+          class="rounded-2xl border border-white/[0.07] bg-ink-900 p-5"
+        >
+          <p
+            class="text-[11px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            Workspace pulse
+          </p>
+          <p
+            class="mt-3 flex items-center gap-2 text-3xl font-semibold tracking-[-0.06em] text-paper"
+          >
+            <span
+              class="h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_#c9f36a]"
+            />
+            Live
+          </p>
+          <span
+            class="mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="12"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              viewBox="0 0 24 24"
+              width...
+ × src/pages/DashboardPage.test.tsx > dashboard > opens the create dialog and validates URL protocol before submitting 238ms
+   → Unable to find a label with the text of: Destination URL
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="animate-rise-in"
+    >
+      <div
+        class="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <div>
+          <p
+            class="mono text-[10px] uppercase tracking-[0.2em] text-lime"
+          >
+            Your workspace / 01
+          </p>
+          <h1
+            class="mt-3 text-4xl font-semibold tracking-[-0.07em] text-paper sm:text-[48px]"
+          >
+            The link ledger
+            <span
+              class="text-lime"
+            >
+              .
+            </span>
+          </h1>
+          <p
+            class="mt-2 max-w-lg text-sm leading-6 text-muted"
+          >
+            A small collection of links with a lot to say about where they go.
+          </p>
+        </div>
+        <button
+          class="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="17"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.7"
+            viewBox="0 0 24 24"
+            width="17"
+          >
+            <path
+              d="M12 5v14M5 12h14"
+            />
+          </svg>
+          Create link
+        </button>
+      </div>
+      <section
+        class="mb-6 grid gap-3 sm:grid-cols-3"
+      >
+        <div
+          class="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 p-5"
+        >
+          <span
+            class="absolute -right-4 -top-8 h-24 w-24 rounded-full bg-lime/[0.08] blur-2xl"
+          />
+          <p
+            class="relative text-[11px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            Links in this view
+          </p>
+          <p
+            class="relative mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper"
+          >
+            1
+          </p>
+          <span
+            class="relative mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="12"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              viewBox="0 0 24 24"
+              width="12"
+            >
+              <path
+                d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71"
+              />
+              <path
+                d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"
+              />
+            </svg>
+             Your owned short links
+          </span>
+        </div>
+        <div
+          class="rounded-2xl border border-white/[0.07] bg-ink-900 p-5"
+        >
+          <p
+            class="text-[11px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            Clicks in this page
+          </p>
+          <p
+            class="mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper"
+          >
+            18
+          </p>
+          <span
+            class="mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="12"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              viewBox="0 0 24 24"
+              width="12"
+            >
+              <path
+                d="m3 17 6-6 4 4 8-8"
+              />
+              <path
+                d="M15 7h6v6"
+              />
+            </svg>
+             Open a link for the full picture
+          </span>
+        </div>
+        <div
+          class="rounded-2xl border border-white/[0.07] bg-ink-900 p-5"
+        >
+          <p
+            class="text-[11px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            Workspace pulse
+          </p>
+          <p
+            class="mt-3 flex items-center gap-2 text-3xl font-semibold tracking-[-0.06em] text-paper"
+          >
+            <span
+              class="h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_#c9f36a]"
+            />
+            Live
+          </p>
+          <span
+            class="mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="12"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              viewBox="0 0 24 24"
+              width...
+ ✓ src/pages/AuthPages.test.tsx > authentication forms > shows field-level errors for malformed login credentials without calling the API 580ms
+ ✓ src/pages/DashboardPage.test.tsx > dashboard > debounces search and requests the matching page 493ms
+ ✓ src/pages/AuthPages.test.tsx > authentication forms > enforces the API password minimum before registering 509ms
+ ✓ src/pages/AuthPages.test.tsx > authentication forms > renders the server-provided registration error as a readable alert 804ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/DashboardPage.test.tsx > dashboard > renders the link ledger and loaded link data
+TestingLibraryElementError: Found multiple elements with the text: 18
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<p
+  class="mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper"
+>
+  18
+</p>
+
+Ignored nodes: comments, script, style
+<td
+  class="mono px-3 py-4 text-right text-xs text-paper/80"
+>
+  18
+</td>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="animate-rise-in"
+    >
+      <div
+        class="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <div>
+          <p
+            class="mono text-[10px] uppercase tracking-[0.2em] text-lime"
+          >
+            Your workspace / 01
+          </p>
+          <h1
+            class="mt-3 text-4xl font-semibold tracking-[-0.07em] text-paper sm:text-[48px]"
+          >
+            The link ledger
+            <span
+              class="text-lime"
+            >
+              .
+            </span>
+          </h1>
+          <p
+            class="mt-2 max-w-lg text-sm leading-6 text-muted"
+          >
+            A small collection of links with a lot to say about where they go.
+          </p>
+        </div>
+        <button
+          class="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="17"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.7"
+            viewBox="0 0 24 24"
+            width="17"
+          >
+            <path
+              d="M12 5v14M5 12h14"
+            />
+          </svg>
+          Create link
+        </button>
+      </div>
+      <section
+        class="mb-6 grid gap-3 sm:grid-cols-3"
+      >
+        <div
+          class="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 p-5"
+        >
+          <span
+            class="absolute -right-4 -top-8 h-24 w-24 rounded-full bg-lime/[0.08] blur-2xl"
+          />
+          <p
+            class="relative text-[11px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            Links in this view
+          </p>
+          <p
+            class="relative mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper"
+          >
+            1
+          </p>
+          <span
+            class="relative mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="12"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              viewBox="0 0 24 24"
+              width="12"
+            >
+              <path
+                d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71"
+              />
+              <path
+                d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"
+              />
+            </svg>
+             Your owned short links
+          </span>
+        </div>
+        <div
+          class="rounded-2xl border border-white/[0.07] bg-ink-900 p-5"
+        >
+          <p
+            class="text-[11px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            Clicks in this page
+          </p>
+          <p
+            class="mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper"
+          >
+            18
+          </p>
+          <span
+            class="mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="12"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              viewBox="0 0 24 24"
+              width="12"
+            >
+              <path
+                d="m3 17 6-6 4 4 8-8"
+              />
+              <path
+                d="M15 7h6v6"
+              />
+            </svg>
+             Open a link for the full picture
+          </span>
+        </div>
+        <div
+          class="rounded-2xl border border-white/[0.07] bg-ink-900 p-5"
+        >
+          <p
+            class="text-[11px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            Workspace pulse
+          </p>
+          <p
+            class="mt-3 flex items-center gap-2 text-3xl font-semibold tracking-[-0.06em] text-paper"
+          >
+            <span
+              class="h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_#c9f36a]"
+            />
+            Live
+          </p>
+          <span
+            class="mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="12"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              viewBox="0 0 24 24"
+              width...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/DashboardPage.test.tsx:49:19
+     47|     expect(await screen.findByText('launch-1')).toBeInTheDocument()
+     48|     expect(screen.getByText('https://example.com/product/launch')).toB…
+     49|     expect(screen.getByText('18')).toBeInTheDocument()
+       |                   ^
+     50|   })
+     51|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/pages/DashboardPage.test.tsx > dashboard > opens the create dialog and validates URL protocol before submitting
+TestingLibraryElementError: Unable to find a label with the text of: Destination URL
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="animate-rise-in"
+    >
+      <div
+        class="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <div>
+          <p
+            class="mono text-[10px] uppercase tracking-[0.2em] text-lime"
+          >
+            Your workspace / 01
+          </p>
+          <h1
+            class="mt-3 text-4xl font-semibold tracking-[-0.07em] text-paper sm:text-[48px]"
+          >
+            The link ledger
+            <span
+              class="text-lime"
+            >
+              .
+            </span>
+          </h1>
+          <p
+            class="mt-2 max-w-lg text-sm leading-6 text-muted"
+          >
+            A small collection of links with a lot to say about where they go.
+          </p>
+        </div>
+        <button
+          class="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="17"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.7"
+            viewBox="0 0 24 24"
+            width="17"
+          >
+            <path
+              d="M12 5v14M5 12h14"
+            />
+          </svg>
+          Create link
+        </button>
+      </div>
+      <section
+        class="mb-6 grid gap-3 sm:grid-cols-3"
+      >
+        <div
+          class="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 p-5"
+        >
+          <span
+            class="absolute -right-4 -top-8 h-24 w-24 rounded-full bg-lime/[0.08] blur-2xl"
+          />
+          <p
+            class="relative text-[11px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            Links in this view
+          </p>
+          <p
+            class="relative mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper"
+          >
+            1
+          </p>
+          <span
+            class="relative mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="12"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              viewBox="0 0 24 24"
+              width="12"
+            >
+              <path
+                d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71"
+              />
+              <path
+                d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"
+              />
+            </svg>
+             Your owned short links
+          </span>
+        </div>
+        <div
+          class="rounded-2xl border border-white/[0.07] bg-ink-900 p-5"
+        >
+          <p
+            class="text-[11px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            Clicks in this page
+          </p>
+          <p
+            class="mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper"
+          >
+            18
+          </p>
+          <span
+            class="mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="12"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              viewBox="0 0 24 24"
+              width="12"
+            >
+              <path
+                d="m3 17 6-6 4 4 8-8"
+              />
+              <path
+                d="M15 7h6v6"
+              />
+            </svg>
+             Open a link for the full picture
+          </span>
+        </div>
+        <div
+          class="rounded-2xl border border-white/[0.07] bg-ink-900 p-5"
+        >
+          <p
+            class="text-[11px] font-medium uppercase tracking-[0.12em] text-muted"
+          >
+            Workspace pulse
+          </p>
+          <p
+            class="mt-3 flex items-center gap-2 text-3xl font-semibold tracking-[-0.06em] text-paper"
+          >
+            <span
+              class="h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_#c9f36a]"
+            />
+            Live
+          </p>
+          <span
+            class="mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="12"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+              viewBox="0 0 24 24"
+              width...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/DashboardPage.test.tsx:59:28
+     57|
+     58|     await user.click(screen.getByRole('button', { name: 'Create link' …
+     59|     await user.type(screen.getByLabelText('Destination URL'), 'ftp://e…
+       |                            ^
+     60|     await user.click(screen.getByRole('button', { name: 'Create short …
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 6 passed (8)
+   Start at  06:37:49
+   Duration  3.80s (environment 44%, tests 38%, setup 12%, import 5%, transform 1%)
+
+JUNIT report written to F:/PROJECTS/git/url-shortener/frontend/test-evidence/m7-vitest.xml

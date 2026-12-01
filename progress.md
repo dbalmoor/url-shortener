@@ -131,6 +131,27 @@ source of truth.
 - With Docker available and JDK 25, `mvn -B -ntp clean verify` passed: 44 tests,
   0 failures, 0 errors, and 0 skipped.
 
+### M7 — Frontend (implemented and verified)
+
+- Added the React/Vite/TypeScript application with a responsive dark-studio
+  visual style, authentication pages, protected routing, dashboard link
+  management, link analytics, and a not-found page.
+- Added a typed API client with in-memory access/refresh tokens and
+  single-flight refresh/retry behavior; secrets are not persisted in browser
+  storage.
+- Added focused Vitest coverage for authentication, dashboard, link details,
+  not-found navigation, and concurrent/failed token refresh.
+- Standalone validation passed: dependency install, production build, lint,
+  all 12 tests (5 files), and an HTTP 200 probe of `/register`.
+- A live Compose smoke flow verified registration/login, link creation, 302
+  redirect, link details, and stats; backend Actuator health returned UP.
+- Evidence and the repeatable validation plan are in
+  `frontend/test-evidence/M7-verification.md` and
+  `frontend/.tsupgrader/runtime-validation/`.
+- Recharts reports a non-failing zero-dimension warning under JSDOM; the
+  analytics chart test passes. The Playwright child was unavailable, so the
+  browser-flow check used the documented HTTP-probe fallback.
+
 ### Testcontainers resolution
 
 - Pinned Testcontainers to 1.21.4 in `backend/pom.xml`. Version 1.21.3 could not
@@ -162,8 +183,7 @@ source of truth.
 
 ## Current working tree
 
-- Milestone changes are uncommitted. Preserve all existing edits and user changes;
+- M0–M7 changes are uncommitted. Preserve all existing edits and user changes;
   do not reset or discard files.
-- M6 changes are uncommitted. Preserve existing user edits; do not reset or
-  discard files.
-- M6 is verified. Do not start M7 until the user explicitly says "next".
+- M7 is verified. Do not start the next milestone until the user explicitly says
+  "next".

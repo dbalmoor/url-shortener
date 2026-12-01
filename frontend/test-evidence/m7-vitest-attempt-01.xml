@@ -1,0 +1,1965 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="8" failures="5" errors="0" time="2.2576761">
+    <testsuite name="src/lib/api.test.ts" timestamp="2026-12-01T01:07:27.816Z" hostname="LAPTOP-U4B8SAVF" tests="2" failures="0" errors="0" skipped="0" time="0.0208006">
+        <testcase classname="src/lib/api.test.ts" name="API client token refresh &gt; refreshes once for concurrent unauthorized requests and retries both with the rotated access token" time="0.0136022">
+        </testcase>
+        <testcase classname="src/lib/api.test.ts" name="API client token refresh &gt; clears the session and surfaces the API problem when refresh is rejected" time="0.0043472">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/AuthPages.test.tsx" timestamp="2026-12-01T01:07:27.824Z" hostname="LAPTOP-U4B8SAVF" tests="3" failures="2" errors="0" skipped="0" time="1.8489568">
+        <testcase classname="src/pages/AuthPages.test.tsx" name="authentication forms &gt; shows field-level errors for malformed login credentials without calling the API" time="0.5988649">
+        </testcase>
+        <testcase classname="src/pages/AuthPages.test.tsx" name="authentication forms &gt; enforces the API password minimum before registering" time="0.5521836">
+            <failure message="Unable to find an element with the text: Use at least 8 characters.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;relative min-h-screen overflow-hidden bg-ink-950 px-5 py-5 sm:px-8 sm:py-8&quot;
+    &gt;
+      &lt;div
+        class=&quot;surface-grid pointer-events-none absolute inset-0 opacity-60&quot;
+      /&gt;
+      &lt;a
+        class=&quot;relative z-10 inline-flex items-center gap-3&quot;
+        data-discover=&quot;true&quot;
+        href=&quot;/&quot;
+      &gt;
+        &lt;span
+          class=&quot;grid h-9 w-9 place-items-center rounded-xl bg-lime text-ink-950&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            fill=&quot;none&quot;
+            height=&quot;19&quot;
+            stroke=&quot;currentColor&quot;
+            stroke-linecap=&quot;round&quot;
+            stroke-linejoin=&quot;round&quot;
+            stroke-width=&quot;1.7&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;19&quot;
+          &gt;
+            &lt;path
+              d=&quot;M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71&quot;
+            /&gt;
+            &lt;path
+              d=&quot;M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71&quot;
+            /&gt;
+          &lt;/svg&gt;
+        &lt;/span&gt;
+        &lt;span
+          class=&quot;text-[19px] font-bold tracking-[-0.06em] text-paper&quot;
+        &gt;
+          linkly
+          &lt;span
+            class=&quot;text-lime&quot;
+          &gt;
+            .
+          &lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/a&gt;
+      &lt;main
+        class=&quot;relative mx-auto grid min-h-[calc(100vh-90px)] max-w-6xl items-center gap-12 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20&quot;
+      &gt;
+        &lt;section
+          class=&quot;hidden max-w-xl lg:block&quot;
+        &gt;
+          &lt;div
+            class=&quot;mb-7 inline-flex items-center gap-2 rounded-full border border-lime/20 bg-lime/[0.06] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-lime&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;14&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;14&quot;
+            &gt;
+              &lt;path
+                d=&quot;m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z&quot;
+              /&gt;
+              &lt;path
+                d=&quot;m19 14 1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14Z&quot;
+              /&gt;
+            &lt;/svg&gt;
+            Welcome back
+          &lt;/div&gt;
+          &lt;h1
+            class=&quot;max-w-[570px] text-5xl font-semibold leading-[1.02] tracking-[-0.07em] text-paper xl:text-[68px]&quot;
+          &gt;
+            Make every
+            &lt;br /&gt;
+            click 
+            &lt;span
+              class=&quot;font-serif font-normal italic text-lime&quot;
+            &gt;
+              count.
+            &lt;/span&gt;
+          &lt;/h1&gt;
+          &lt;p
+            class=&quot;mt-6 max-w-md text-base leading-7 text-muted&quot;
+          &gt;
+            Short links with a long view. Create, share, and understand what happens after the click.
+          &lt;/p&gt;
+          &lt;div
+            class=&quot;relative mt-12 overflow-hidden rounded-[26px] border border-white/[0.08] bg-ink-900 p-6 shadow-2xl&quot;
+          &gt;
+            &lt;div
+              class=&quot;absolute -right-10 -top-20 h-52 w-52 rounded-full bg-lime/[0.07] blur-3xl&quot;
+            /&gt;
+            &lt;div
+              class=&quot;relative flex items-center justify-between&quot;
+            &gt;
+              &lt;span
+                class=&quot;text-xs font-medium text-muted&quot;
+              &gt;
+                LIVE SIGNAL / 24H
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;flex items-center gap-2 rounded-full bg-lime/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-lime&quot;
+              &gt;
+                &lt;span
+                  class=&quot;h-1.5 w-1.5 rounded-full bg-lime&quot;
+                /&gt;
+                Connected
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div
+              class=&quot;relative mt-6 flex items-end justify-between&quot;
+            &gt;
+              &lt;div&gt;
+                &lt;p
+                  class=&quot;mono text-[11px] text-muted&quot;
+                &gt;
+                  click-through activity
+                &lt;/p&gt;
+                &lt;p
+                  class=&quot;mt-2 text-4xl font-semibold tracking-[-0.07em] text-paper&quot;
+                &gt;
+                  1,284
+                &lt;/p&gt;
+              &lt;/div&gt;
+              &lt;span
+                class=&quot;mb-1 inline-flex items-center gap-1 text-xs font-medium text-lime&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  fill=&quot;none&quot;
+                  height=&quot;14&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;1.7&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;14&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;m3 17 6-6 4 4 8-8&quot;
+                  /&gt;
+                  &lt;path
+                    d=&quot;M15 7h6v6&quot;
+                  /&gt;
+                &lt;/svg&gt;
+                18.6%
+              &lt;/span&gt;
+            &lt;/div&gt;
+          ..." type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an element with the text: Use at least 8 characters.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;relative min-h-screen overflow-hidden bg-ink-950 px-5 py-5 sm:px-8 sm:py-8&quot;
+    &gt;
+      &lt;div
+        class=&quot;surface-grid pointer-events-none absolute inset-0 opacity-60&quot;
+      /&gt;
+      &lt;a
+        class=&quot;relative z-10 inline-flex items-center gap-3&quot;
+        data-discover=&quot;true&quot;
+        href=&quot;/&quot;
+      &gt;
+        &lt;span
+          class=&quot;grid h-9 w-9 place-items-center rounded-xl bg-lime text-ink-950&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            fill=&quot;none&quot;
+            height=&quot;19&quot;
+            stroke=&quot;currentColor&quot;
+            stroke-linecap=&quot;round&quot;
+            stroke-linejoin=&quot;round&quot;
+            stroke-width=&quot;1.7&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;19&quot;
+          &gt;
+            &lt;path
+              d=&quot;M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71&quot;
+            /&gt;
+            &lt;path
+              d=&quot;M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71&quot;
+            /&gt;
+          &lt;/svg&gt;
+        &lt;/span&gt;
+        &lt;span
+          class=&quot;text-[19px] font-bold tracking-[-0.06em] text-paper&quot;
+        &gt;
+          linkly
+          &lt;span
+            class=&quot;text-lime&quot;
+          &gt;
+            .
+          &lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/a&gt;
+      &lt;main
+        class=&quot;relative mx-auto grid min-h-[calc(100vh-90px)] max-w-6xl items-center gap-12 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20&quot;
+      &gt;
+        &lt;section
+          class=&quot;hidden max-w-xl lg:block&quot;
+        &gt;
+          &lt;div
+            class=&quot;mb-7 inline-flex items-center gap-2 rounded-full border border-lime/20 bg-lime/[0.06] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-lime&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;14&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;14&quot;
+            &gt;
+              &lt;path
+                d=&quot;m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z&quot;
+              /&gt;
+              &lt;path
+                d=&quot;m19 14 1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14Z&quot;
+              /&gt;
+            &lt;/svg&gt;
+            Welcome back
+          &lt;/div&gt;
+          &lt;h1
+            class=&quot;max-w-[570px] text-5xl font-semibold leading-[1.02] tracking-[-0.07em] text-paper xl:text-[68px]&quot;
+          &gt;
+            Make every
+            &lt;br /&gt;
+            click 
+            &lt;span
+              class=&quot;font-serif font-normal italic text-lime&quot;
+            &gt;
+              count.
+            &lt;/span&gt;
+          &lt;/h1&gt;
+          &lt;p
+            class=&quot;mt-6 max-w-md text-base leading-7 text-muted&quot;
+          &gt;
+            Short links with a long view. Create, share, and understand what happens after the click.
+          &lt;/p&gt;
+          &lt;div
+            class=&quot;relative mt-12 overflow-hidden rounded-[26px] border border-white/[0.08] bg-ink-900 p-6 shadow-2xl&quot;
+          &gt;
+            &lt;div
+              class=&quot;absolute -right-10 -top-20 h-52 w-52 rounded-full bg-lime/[0.07] blur-3xl&quot;
+            /&gt;
+            &lt;div
+              class=&quot;relative flex items-center justify-between&quot;
+            &gt;
+              &lt;span
+                class=&quot;text-xs font-medium text-muted&quot;
+              &gt;
+                LIVE SIGNAL / 24H
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;flex items-center gap-2 rounded-full bg-lime/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-lime&quot;
+              &gt;
+                &lt;span
+                  class=&quot;h-1.5 w-1.5 rounded-full bg-lime&quot;
+                /&gt;
+                Connected
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div
+              class=&quot;relative mt-6 flex items-end justify-between&quot;
+            &gt;
+              &lt;div&gt;
+                &lt;p
+                  class=&quot;mono text-[11px] text-muted&quot;
+                &gt;
+                  click-through activity
+                &lt;/p&gt;
+                &lt;p
+                  class=&quot;mt-2 text-4xl font-semibold tracking-[-0.07em] text-paper&quot;
+                &gt;
+                  1,284
+                &lt;/p&gt;
+              &lt;/div&gt;
+              &lt;span
+                class=&quot;mb-1 inline-flex items-center gap-1 text-xs font-medium text-lime&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  fill=&quot;none&quot;
+                  height=&quot;14&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;1.7&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;14&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;m3 17 6-6 4 4 8-8&quot;
+                  /&gt;
+                  &lt;path
+                    d=&quot;M15 7h6v6&quot;
+                  /&gt;
+                &lt;/svg&gt;
+                18.6%
+              &lt;/span&gt;
+            &lt;/div&gt;
+          ...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/AuthPages.test.tsx:42:19
+            </failure>
+        </testcase>
+        <testcase classname="src/pages/AuthPages.test.tsx" name="authentication forms &gt; renders the server-provided registration error as a readable alert" time="0.6927558">
+            <failure message="Found multiple elements with the role &quot;button&quot; and name &quot;Create account&quot;
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;button
+  class=&quot;group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-lime px-5 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82] disabled:opacity-60&quot;
+  type=&quot;submit&quot;
+&gt;
+  Create account
+  &lt;svg
+    aria-hidden=&quot;true&quot;
+    class=&quot;transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5&quot;
+    fill=&quot;none&quot;
+    height=&quot;16&quot;
+    stroke=&quot;currentColor&quot;
+    stroke-linecap=&quot;round&quot;
+    stroke-linejoin=&quot;round&quot;
+    stroke-width=&quot;1.7&quot;
+    viewBox=&quot;0 0 24 24&quot;
+    width=&quot;16&quot;
+  &gt;
+    &lt;path
+      d=&quot;M7 17 17 7M7 7h10v10&quot;
+    /&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;
+
+Ignored nodes: comments, script, style
+&lt;button
+  class=&quot;group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-lime px-5 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82] disabled:opacity-60&quot;
+  type=&quot;submit&quot;
+&gt;
+  Create account
+  &lt;svg
+    aria-hidden=&quot;true&quot;
+    class=&quot;transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5&quot;
+    fill=&quot;none&quot;
+    height=&quot;16&quot;
+    stroke=&quot;currentColor&quot;
+    stroke-linecap=&quot;round&quot;
+    stroke-linejoin=&quot;round&quot;
+    stroke-width=&quot;1.7&quot;
+    viewBox=&quot;0 0 24 24&quot;
+    width=&quot;16&quot;
+  &gt;
+    &lt;path
+      d=&quot;M7 17 17 7M7 7h10v10&quot;
+    /&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;relative min-h-screen overflow-hidden bg-ink-950 px-5 py-5 sm:px-8 sm:py-8&quot;
+    &gt;
+      &lt;div
+        class=&quot;surface-grid pointer-events-none absolute inset-0 opacity-60&quot;
+      /&gt;
+      &lt;a
+        class=&quot;relative z-10 inline-flex items-center gap-3&quot;
+        data-discover=&quot;true&quot;
+        href=&quot;/&quot;
+      &gt;
+        &lt;span
+          class=&quot;grid h-9 w-9 place-items-center rounded-xl bg-lime text-ink-950&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            fill=&quot;none&quot;
+            height=&quot;19&quot;
+            stroke=&quot;currentColor&quot;
+            stroke-linecap=&quot;round&quot;
+            stroke-linejoin=&quot;round&quot;
+            stroke-width=&quot;1.7&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;19&quot;
+          &gt;
+            &lt;path
+              d=&quot;M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71&quot;
+            /&gt;
+            &lt;path
+              d=&quot;M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71&quot;
+            /&gt;
+          &lt;/svg&gt;
+        &lt;/span&gt;
+        &lt;span
+          class=&quot;text-[19px] font-bold tracking-[-0.06em] text-paper&quot;
+        &gt;
+          linkly
+          &lt;span
+            class=&quot;text-lime&quot;
+          &gt;
+            .
+          &lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/a&gt;
+      &lt;main
+        class=&quot;relative mx-auto grid min-h-[calc(100vh-90px)] max-w-6xl items-center gap-12 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20&quot;
+      &gt;
+        &lt;section
+          class=&quot;hidden max-w-xl lg:block&quot;
+        &gt;
+          &lt;div
+            class=&quot;mb-7 inline-flex items-center gap-2 rounded-full border border-lime/20 bg-lime/[0.06] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-lime&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;14&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;14&quot;
+            &gt;
+              &lt;path
+                d=&quot;m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z&quot;
+              /&gt;
+              &lt;path
+                d=&quot;m19 14 1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14Z&quot;
+              /&gt;
+            &lt;/svg&gt;
+            Welcome back
+          &lt;/div&gt;
+          &lt;h1
+            class=&quot;max-w-[570px] text-5xl font-semibold leading-[1.02] tracking-[-0.07em] text-paper xl:text-[68px]&quot;
+          &gt;
+            Make every
+            &lt;br /&gt;
+            click 
+            &lt;span
+              class=&quot;font-serif font-normal italic text-lime&quot;
+            &gt;
+              count.
+            &lt;/span&gt;
+          &lt;/h1&gt;
+          &lt;p
+            class=&quot;mt-6 max-w-md text-base leading-7 text-muted&quot;
+          &gt;
+            Short links with a long view. Create, share, and understand what happens after the click.
+          &lt;/p&gt;
+          &lt;div
+            class=&quot;relative mt-12 overflow-hidden rounded-[26px] border border-white/[0.08] bg-ink-900 p-6 shadow-2xl&quot;
+          &gt;
+            &lt;div
+              class=&quot;absolute -right-10 -top-20 h-52 w-52 rounded-full bg-lime/[0.07] blur-3xl&quot;
+            /&gt;
+            &lt;div
+              class=&quot;relative flex items-center justify-between&quot;
+            &gt;
+              &lt;span
+                class=&quot;text-xs font-medium text-muted&quot;
+              &gt;
+                LIVE SIGNAL / 24H
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;flex items-center gap-2 rounded-full bg-lime/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-lime&quot;
+              &gt;
+                &lt;span
+                  class=&quot;h-1.5 w-1.5 rounded-full bg-lime&quot;
+                /&gt;
+                Connected
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div
+              class=&quot;relative mt-6 flex items-end justify-between&quot;
+            &gt;
+              &lt;div&gt;
+                &lt;p
+                  class=&quot;mono text-[11px] text-muted&quot;
+                &gt;
+                  click-through activity
+                &lt;/p&gt;
+                &lt;p
+                  class=&quot;mt-2 text-4xl font-semibold tracking-[-0.07em] text-paper&quot;
+                &gt;
+                  1,284
+                &lt;/p&gt;
+              &lt;/div&gt;
+              &lt;span
+                class=&quot;mb-1 inline-flex items-center gap-1 text-xs font-medium text-lime&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  fill=&quot;none&quot;
+                  height=&quot;14&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;1.7&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;14&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;m3 17 6-6 4 4 8-8&quot;
+                  /&gt;
+                  &lt;path
+                    d=&quot;M15 7h6v6&quot;
+                  /&gt;
+                &lt;/svg&gt;
+                18.6%
+              &lt;/span&gt;
+            &lt;/div&gt;
+          ..." type="TestingLibraryElementError">
+TestingLibraryElementError: Found multiple elements with the role &quot;button&quot; and name &quot;Create account&quot;
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;button
+  class=&quot;group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-lime px-5 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82] disabled:opacity-60&quot;
+  type=&quot;submit&quot;
+&gt;
+  Create account
+  &lt;svg
+    aria-hidden=&quot;true&quot;
+    class=&quot;transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5&quot;
+    fill=&quot;none&quot;
+    height=&quot;16&quot;
+    stroke=&quot;currentColor&quot;
+    stroke-linecap=&quot;round&quot;
+    stroke-linejoin=&quot;round&quot;
+    stroke-width=&quot;1.7&quot;
+    viewBox=&quot;0 0 24 24&quot;
+    width=&quot;16&quot;
+  &gt;
+    &lt;path
+      d=&quot;M7 17 17 7M7 7h10v10&quot;
+    /&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;
+
+Ignored nodes: comments, script, style
+&lt;button
+  class=&quot;group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-lime px-5 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82] disabled:opacity-60&quot;
+  type=&quot;submit&quot;
+&gt;
+  Create account
+  &lt;svg
+    aria-hidden=&quot;true&quot;
+    class=&quot;transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5&quot;
+    fill=&quot;none&quot;
+    height=&quot;16&quot;
+    stroke=&quot;currentColor&quot;
+    stroke-linecap=&quot;round&quot;
+    stroke-linejoin=&quot;round&quot;
+    stroke-width=&quot;1.7&quot;
+    viewBox=&quot;0 0 24 24&quot;
+    width=&quot;16&quot;
+  &gt;
+    &lt;path
+      d=&quot;M7 17 17 7M7 7h10v10&quot;
+    /&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;relative min-h-screen overflow-hidden bg-ink-950 px-5 py-5 sm:px-8 sm:py-8&quot;
+    &gt;
+      &lt;div
+        class=&quot;surface-grid pointer-events-none absolute inset-0 opacity-60&quot;
+      /&gt;
+      &lt;a
+        class=&quot;relative z-10 inline-flex items-center gap-3&quot;
+        data-discover=&quot;true&quot;
+        href=&quot;/&quot;
+      &gt;
+        &lt;span
+          class=&quot;grid h-9 w-9 place-items-center rounded-xl bg-lime text-ink-950&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            fill=&quot;none&quot;
+            height=&quot;19&quot;
+            stroke=&quot;currentColor&quot;
+            stroke-linecap=&quot;round&quot;
+            stroke-linejoin=&quot;round&quot;
+            stroke-width=&quot;1.7&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;19&quot;
+          &gt;
+            &lt;path
+              d=&quot;M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71&quot;
+            /&gt;
+            &lt;path
+              d=&quot;M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71&quot;
+            /&gt;
+          &lt;/svg&gt;
+        &lt;/span&gt;
+        &lt;span
+          class=&quot;text-[19px] font-bold tracking-[-0.06em] text-paper&quot;
+        &gt;
+          linkly
+          &lt;span
+            class=&quot;text-lime&quot;
+          &gt;
+            .
+          &lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/a&gt;
+      &lt;main
+        class=&quot;relative mx-auto grid min-h-[calc(100vh-90px)] max-w-6xl items-center gap-12 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20&quot;
+      &gt;
+        &lt;section
+          class=&quot;hidden max-w-xl lg:block&quot;
+        &gt;
+          &lt;div
+            class=&quot;mb-7 inline-flex items-center gap-2 rounded-full border border-lime/20 bg-lime/[0.06] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-lime&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;14&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;14&quot;
+            &gt;
+              &lt;path
+                d=&quot;m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z&quot;
+              /&gt;
+              &lt;path
+                d=&quot;m19 14 1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14Z&quot;
+              /&gt;
+            &lt;/svg&gt;
+            Welcome back
+          &lt;/div&gt;
+          &lt;h1
+            class=&quot;max-w-[570px] text-5xl font-semibold leading-[1.02] tracking-[-0.07em] text-paper xl:text-[68px]&quot;
+          &gt;
+            Make every
+            &lt;br /&gt;
+            click 
+            &lt;span
+              class=&quot;font-serif font-normal italic text-lime&quot;
+            &gt;
+              count.
+            &lt;/span&gt;
+          &lt;/h1&gt;
+          &lt;p
+            class=&quot;mt-6 max-w-md text-base leading-7 text-muted&quot;
+          &gt;
+            Short links with a long view. Create, share, and understand what happens after the click.
+          &lt;/p&gt;
+          &lt;div
+            class=&quot;relative mt-12 overflow-hidden rounded-[26px] border border-white/[0.08] bg-ink-900 p-6 shadow-2xl&quot;
+          &gt;
+            &lt;div
+              class=&quot;absolute -right-10 -top-20 h-52 w-52 rounded-full bg-lime/[0.07] blur-3xl&quot;
+            /&gt;
+            &lt;div
+              class=&quot;relative flex items-center justify-between&quot;
+            &gt;
+              &lt;span
+                class=&quot;text-xs font-medium text-muted&quot;
+              &gt;
+                LIVE SIGNAL / 24H
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;flex items-center gap-2 rounded-full bg-lime/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-lime&quot;
+              &gt;
+                &lt;span
+                  class=&quot;h-1.5 w-1.5 rounded-full bg-lime&quot;
+                /&gt;
+                Connected
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div
+              class=&quot;relative mt-6 flex items-end justify-between&quot;
+            &gt;
+              &lt;div&gt;
+                &lt;p
+                  class=&quot;mono text-[11px] text-muted&quot;
+                &gt;
+                  click-through activity
+                &lt;/p&gt;
+                &lt;p
+                  class=&quot;mt-2 text-4xl font-semibold tracking-[-0.07em] text-paper&quot;
+                &gt;
+                  1,284
+                &lt;/p&gt;
+              &lt;/div&gt;
+              &lt;span
+                class=&quot;mb-1 inline-flex items-center gap-1 text-xs font-medium text-lime&quot;
+              &gt;
+                &lt;svg
+                  aria-hidden=&quot;true&quot;
+                  fill=&quot;none&quot;
+                  height=&quot;14&quot;
+                  stroke=&quot;currentColor&quot;
+                  stroke-linecap=&quot;round&quot;
+                  stroke-linejoin=&quot;round&quot;
+                  stroke-width=&quot;1.7&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  width=&quot;14&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;m3 17 6-6 4 4 8-8&quot;
+                  /&gt;
+                  &lt;path
+                    d=&quot;M15 7h6v6&quot;
+                  /&gt;
+                &lt;/svg&gt;
+                18.6%
+              &lt;/span&gt;
+            &lt;/div&gt;
+          ...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/AuthPages.test.tsx:58:29
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/DashboardPage.test.tsx" timestamp="2026-12-01T01:07:27.831Z" hostname="LAPTOP-U4B8SAVF" tests="3" failures="3" errors="0" skipped="0" time="0.3879187">
+        <testcase classname="src/pages/DashboardPage.test.tsx" name="dashboard &gt; renders the link ledger and loaded link data" time="0.1468142">
+            <failure message="Found multiple elements with the text: 18
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;p
+  class=&quot;mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+&gt;
+  18
+&lt;/p&gt;
+
+Ignored nodes: comments, script, style
+&lt;td
+  class=&quot;mono px-3 py-4 text-right text-xs text-paper/80&quot;
+&gt;
+  18
+&lt;/td&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;animate-rise-in&quot;
+    &gt;
+      &lt;div
+        class=&quot;mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between&quot;
+      &gt;
+        &lt;div&gt;
+          &lt;p
+            class=&quot;mono text-[10px] uppercase tracking-[0.2em] text-lime&quot;
+          &gt;
+            Your workspace / 01
+          &lt;/p&gt;
+          &lt;h1
+            class=&quot;mt-3 text-4xl font-semibold tracking-[-0.07em] text-paper sm:text-[48px]&quot;
+          &gt;
+            The link ledger
+            &lt;span
+              class=&quot;text-lime&quot;
+            &gt;
+              .
+            &lt;/span&gt;
+          &lt;/h1&gt;
+          &lt;p
+            class=&quot;mt-2 max-w-lg text-sm leading-6 text-muted&quot;
+          &gt;
+            A small collection of links with a lot to say about where they go.
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;button
+          class=&quot;group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]&quot;
+          type=&quot;button&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            fill=&quot;none&quot;
+            height=&quot;17&quot;
+            stroke=&quot;currentColor&quot;
+            stroke-linecap=&quot;round&quot;
+            stroke-linejoin=&quot;round&quot;
+            stroke-width=&quot;1.7&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;17&quot;
+          &gt;
+            &lt;path
+              d=&quot;M12 5v14M5 12h14&quot;
+            /&gt;
+          &lt;/svg&gt;
+          Create link
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;section
+        class=&quot;mb-6 grid gap-3 sm:grid-cols-3&quot;
+      &gt;
+        &lt;div
+          class=&quot;relative overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;span
+            class=&quot;absolute -right-4 -top-8 h-24 w-24 rounded-full bg-lime/[0.08] blur-2xl&quot;
+          /&gt;
+          &lt;p
+            class=&quot;relative text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Links in this view
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;relative mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            1
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;relative mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;12&quot;
+            &gt;
+              &lt;path
+                d=&quot;M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71&quot;
+              /&gt;
+            &lt;/svg&gt;
+             Your owned short links
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div
+          class=&quot;rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;p
+            class=&quot;text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Clicks in this page
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            18
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;12&quot;
+            &gt;
+              &lt;path
+                d=&quot;m3 17 6-6 4 4 8-8&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M15 7h6v6&quot;
+              /&gt;
+            &lt;/svg&gt;
+             Open a link for the full picture
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div
+          class=&quot;rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;p
+            class=&quot;text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Workspace pulse
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-3 flex items-center gap-2 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            &lt;span
+              class=&quot;h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_#c9f36a]&quot;
+            /&gt;
+            Live
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width..." type="TestingLibraryElementError">
+TestingLibraryElementError: Found multiple elements with the text: 18
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;p
+  class=&quot;mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+&gt;
+  18
+&lt;/p&gt;
+
+Ignored nodes: comments, script, style
+&lt;td
+  class=&quot;mono px-3 py-4 text-right text-xs text-paper/80&quot;
+&gt;
+  18
+&lt;/td&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;animate-rise-in&quot;
+    &gt;
+      &lt;div
+        class=&quot;mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between&quot;
+      &gt;
+        &lt;div&gt;
+          &lt;p
+            class=&quot;mono text-[10px] uppercase tracking-[0.2em] text-lime&quot;
+          &gt;
+            Your workspace / 01
+          &lt;/p&gt;
+          &lt;h1
+            class=&quot;mt-3 text-4xl font-semibold tracking-[-0.07em] text-paper sm:text-[48px]&quot;
+          &gt;
+            The link ledger
+            &lt;span
+              class=&quot;text-lime&quot;
+            &gt;
+              .
+            &lt;/span&gt;
+          &lt;/h1&gt;
+          &lt;p
+            class=&quot;mt-2 max-w-lg text-sm leading-6 text-muted&quot;
+          &gt;
+            A small collection of links with a lot to say about where they go.
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;button
+          class=&quot;group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]&quot;
+          type=&quot;button&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            fill=&quot;none&quot;
+            height=&quot;17&quot;
+            stroke=&quot;currentColor&quot;
+            stroke-linecap=&quot;round&quot;
+            stroke-linejoin=&quot;round&quot;
+            stroke-width=&quot;1.7&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;17&quot;
+          &gt;
+            &lt;path
+              d=&quot;M12 5v14M5 12h14&quot;
+            /&gt;
+          &lt;/svg&gt;
+          Create link
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;section
+        class=&quot;mb-6 grid gap-3 sm:grid-cols-3&quot;
+      &gt;
+        &lt;div
+          class=&quot;relative overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;span
+            class=&quot;absolute -right-4 -top-8 h-24 w-24 rounded-full bg-lime/[0.08] blur-2xl&quot;
+          /&gt;
+          &lt;p
+            class=&quot;relative text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Links in this view
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;relative mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            1
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;relative mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;12&quot;
+            &gt;
+              &lt;path
+                d=&quot;M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71&quot;
+              /&gt;
+            &lt;/svg&gt;
+             Your owned short links
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div
+          class=&quot;rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;p
+            class=&quot;text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Clicks in this page
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            18
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;12&quot;
+            &gt;
+              &lt;path
+                d=&quot;m3 17 6-6 4 4 8-8&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M15 7h6v6&quot;
+              /&gt;
+            &lt;/svg&gt;
+             Open a link for the full picture
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div
+          class=&quot;rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;p
+            class=&quot;text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Workspace pulse
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-3 flex items-center gap-2 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            &lt;span
+              class=&quot;h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_#c9f36a]&quot;
+            /&gt;
+            Live
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/DashboardPage.test.tsx:49:19
+            </failure>
+        </testcase>
+        <testcase classname="src/pages/DashboardPage.test.tsx" name="dashboard &gt; opens the create dialog and validates URL protocol before submitting" time="0.1553088">
+            <failure message="Found multiple elements with the role &quot;button&quot; and name &quot;Create link&quot;
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;button
+  class=&quot;group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]&quot;
+  type=&quot;button&quot;
+&gt;
+  &lt;svg
+    aria-hidden=&quot;true&quot;
+    fill=&quot;none&quot;
+    height=&quot;17&quot;
+    stroke=&quot;currentColor&quot;
+    stroke-linecap=&quot;round&quot;
+    stroke-linejoin=&quot;round&quot;
+    stroke-width=&quot;1.7&quot;
+    viewBox=&quot;0 0 24 24&quot;
+    width=&quot;17&quot;
+  &gt;
+    &lt;path
+      d=&quot;M12 5v14M5 12h14&quot;
+    /&gt;
+  &lt;/svg&gt;
+  Create link
+&lt;/button&gt;
+
+Ignored nodes: comments, script, style
+&lt;button
+  class=&quot;group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]&quot;
+  type=&quot;button&quot;
+&gt;
+  &lt;svg
+    aria-hidden=&quot;true&quot;
+    fill=&quot;none&quot;
+    height=&quot;17&quot;
+    stroke=&quot;currentColor&quot;
+    stroke-linecap=&quot;round&quot;
+    stroke-linejoin=&quot;round&quot;
+    stroke-width=&quot;1.7&quot;
+    viewBox=&quot;0 0 24 24&quot;
+    width=&quot;17&quot;
+  &gt;
+    &lt;path
+      d=&quot;M12 5v14M5 12h14&quot;
+    /&gt;
+  &lt;/svg&gt;
+  Create link
+&lt;/button&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;animate-rise-in&quot;
+    &gt;
+      &lt;div
+        class=&quot;mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between&quot;
+      &gt;
+        &lt;div&gt;
+          &lt;p
+            class=&quot;mono text-[10px] uppercase tracking-[0.2em] text-lime&quot;
+          &gt;
+            Your workspace / 01
+          &lt;/p&gt;
+          &lt;h1
+            class=&quot;mt-3 text-4xl font-semibold tracking-[-0.07em] text-paper sm:text-[48px]&quot;
+          &gt;
+            The link ledger
+            &lt;span
+              class=&quot;text-lime&quot;
+            &gt;
+              .
+            &lt;/span&gt;
+          &lt;/h1&gt;
+          &lt;p
+            class=&quot;mt-2 max-w-lg text-sm leading-6 text-muted&quot;
+          &gt;
+            A small collection of links with a lot to say about where they go.
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;button
+          class=&quot;group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]&quot;
+          type=&quot;button&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            fill=&quot;none&quot;
+            height=&quot;17&quot;
+            stroke=&quot;currentColor&quot;
+            stroke-linecap=&quot;round&quot;
+            stroke-linejoin=&quot;round&quot;
+            stroke-width=&quot;1.7&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;17&quot;
+          &gt;
+            &lt;path
+              d=&quot;M12 5v14M5 12h14&quot;
+            /&gt;
+          &lt;/svg&gt;
+          Create link
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;section
+        class=&quot;mb-6 grid gap-3 sm:grid-cols-3&quot;
+      &gt;
+        &lt;div
+          class=&quot;relative overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;span
+            class=&quot;absolute -right-4 -top-8 h-24 w-24 rounded-full bg-lime/[0.08] blur-2xl&quot;
+          /&gt;
+          &lt;p
+            class=&quot;relative text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Links in this view
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;relative mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            1
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;relative mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;12&quot;
+            &gt;
+              &lt;path
+                d=&quot;M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71&quot;
+              /&gt;
+            &lt;/svg&gt;
+             Your owned short links
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div
+          class=&quot;rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;p
+            class=&quot;text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Clicks in this page
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            18
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;12&quot;
+            &gt;
+              &lt;path
+                d=&quot;m3 17 6-6 4 4 8-8&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M15 7h6v6&quot;
+              /&gt;
+            &lt;/svg&gt;
+             Open a link for the full picture
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div
+          class=&quot;rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;p
+            class=&quot;text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Workspace pulse
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-3 flex items-center gap-2 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            &lt;span
+              class=&quot;h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_#c9f36a]&quot;
+            /&gt;
+            Live
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width..." type="TestingLibraryElementError">
+TestingLibraryElementError: Found multiple elements with the role &quot;button&quot; and name &quot;Create link&quot;
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;button
+  class=&quot;group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]&quot;
+  type=&quot;button&quot;
+&gt;
+  &lt;svg
+    aria-hidden=&quot;true&quot;
+    fill=&quot;none&quot;
+    height=&quot;17&quot;
+    stroke=&quot;currentColor&quot;
+    stroke-linecap=&quot;round&quot;
+    stroke-linejoin=&quot;round&quot;
+    stroke-width=&quot;1.7&quot;
+    viewBox=&quot;0 0 24 24&quot;
+    width=&quot;17&quot;
+  &gt;
+    &lt;path
+      d=&quot;M12 5v14M5 12h14&quot;
+    /&gt;
+  &lt;/svg&gt;
+  Create link
+&lt;/button&gt;
+
+Ignored nodes: comments, script, style
+&lt;button
+  class=&quot;group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]&quot;
+  type=&quot;button&quot;
+&gt;
+  &lt;svg
+    aria-hidden=&quot;true&quot;
+    fill=&quot;none&quot;
+    height=&quot;17&quot;
+    stroke=&quot;currentColor&quot;
+    stroke-linecap=&quot;round&quot;
+    stroke-linejoin=&quot;round&quot;
+    stroke-width=&quot;1.7&quot;
+    viewBox=&quot;0 0 24 24&quot;
+    width=&quot;17&quot;
+  &gt;
+    &lt;path
+      d=&quot;M12 5v14M5 12h14&quot;
+    /&gt;
+  &lt;/svg&gt;
+  Create link
+&lt;/button&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;animate-rise-in&quot;
+    &gt;
+      &lt;div
+        class=&quot;mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between&quot;
+      &gt;
+        &lt;div&gt;
+          &lt;p
+            class=&quot;mono text-[10px] uppercase tracking-[0.2em] text-lime&quot;
+          &gt;
+            Your workspace / 01
+          &lt;/p&gt;
+          &lt;h1
+            class=&quot;mt-3 text-4xl font-semibold tracking-[-0.07em] text-paper sm:text-[48px]&quot;
+          &gt;
+            The link ledger
+            &lt;span
+              class=&quot;text-lime&quot;
+            &gt;
+              .
+            &lt;/span&gt;
+          &lt;/h1&gt;
+          &lt;p
+            class=&quot;mt-2 max-w-lg text-sm leading-6 text-muted&quot;
+          &gt;
+            A small collection of links with a lot to say about where they go.
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;button
+          class=&quot;group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]&quot;
+          type=&quot;button&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            fill=&quot;none&quot;
+            height=&quot;17&quot;
+            stroke=&quot;currentColor&quot;
+            stroke-linecap=&quot;round&quot;
+            stroke-linejoin=&quot;round&quot;
+            stroke-width=&quot;1.7&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;17&quot;
+          &gt;
+            &lt;path
+              d=&quot;M12 5v14M5 12h14&quot;
+            /&gt;
+          &lt;/svg&gt;
+          Create link
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;section
+        class=&quot;mb-6 grid gap-3 sm:grid-cols-3&quot;
+      &gt;
+        &lt;div
+          class=&quot;relative overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;span
+            class=&quot;absolute -right-4 -top-8 h-24 w-24 rounded-full bg-lime/[0.08] blur-2xl&quot;
+          /&gt;
+          &lt;p
+            class=&quot;relative text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Links in this view
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;relative mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            1
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;relative mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;12&quot;
+            &gt;
+              &lt;path
+                d=&quot;M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71&quot;
+              /&gt;
+            &lt;/svg&gt;
+             Your owned short links
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div
+          class=&quot;rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;p
+            class=&quot;text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Clicks in this page
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            18
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;12&quot;
+            &gt;
+              &lt;path
+                d=&quot;m3 17 6-6 4 4 8-8&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M15 7h6v6&quot;
+              /&gt;
+            &lt;/svg&gt;
+             Open a link for the full picture
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div
+          class=&quot;rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;p
+            class=&quot;text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Workspace pulse
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-3 flex items-center gap-2 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            &lt;span
+              class=&quot;h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_#c9f36a]&quot;
+            /&gt;
+            Live
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/DashboardPage.test.tsx:58:29
+            </failure>
+        </testcase>
+        <testcase classname="src/pages/DashboardPage.test.tsx" name="dashboard &gt; debounces search and requests the matching page" time="0.0807153">
+            <failure message="Found multiple elements with the role &quot;textbox&quot; and name &quot;Search links&quot;
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;input
+  class=&quot;h-10 w-full rounded-lg border border-white/[0.08] bg-ink-950/75 pl-9 pr-3 text-xs text-paper outline-none placeholder:text-muted/45 focus:border-lime/50&quot;
+  placeholder=&quot;Search code or destination&quot;
+  value=&quot;&quot;
+/&gt;
+
+Ignored nodes: comments, script, style
+&lt;input
+  class=&quot;h-10 w-full rounded-lg border border-white/[0.08] bg-ink-950/75 pl-9 pr-3 text-xs text-paper outline-none placeholder:text-muted/45 focus:border-lime/50&quot;
+  placeholder=&quot;Search code or destination&quot;
+  value=&quot;&quot;
+/&gt;
+
+Ignored nodes: comments, script, style
+&lt;input
+  class=&quot;h-10 w-full rounded-lg border border-white/[0.08] bg-ink-950/75 pl-9 pr-3 text-xs text-paper outline-none placeholder:text-muted/45 focus:border-lime/50&quot;
+  placeholder=&quot;Search code or destination&quot;
+  value=&quot;&quot;
+/&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;animate-rise-in&quot;
+    &gt;
+      &lt;div
+        class=&quot;mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between&quot;
+      &gt;
+        &lt;div&gt;
+          &lt;p
+            class=&quot;mono text-[10px] uppercase tracking-[0.2em] text-lime&quot;
+          &gt;
+            Your workspace / 01
+          &lt;/p&gt;
+          &lt;h1
+            class=&quot;mt-3 text-4xl font-semibold tracking-[-0.07em] text-paper sm:text-[48px]&quot;
+          &gt;
+            The link ledger
+            &lt;span
+              class=&quot;text-lime&quot;
+            &gt;
+              .
+            &lt;/span&gt;
+          &lt;/h1&gt;
+          &lt;p
+            class=&quot;mt-2 max-w-lg text-sm leading-6 text-muted&quot;
+          &gt;
+            A small collection of links with a lot to say about where they go.
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;button
+          class=&quot;group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]&quot;
+          type=&quot;button&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            fill=&quot;none&quot;
+            height=&quot;17&quot;
+            stroke=&quot;currentColor&quot;
+            stroke-linecap=&quot;round&quot;
+            stroke-linejoin=&quot;round&quot;
+            stroke-width=&quot;1.7&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;17&quot;
+          &gt;
+            &lt;path
+              d=&quot;M12 5v14M5 12h14&quot;
+            /&gt;
+          &lt;/svg&gt;
+          Create link
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;section
+        class=&quot;mb-6 grid gap-3 sm:grid-cols-3&quot;
+      &gt;
+        &lt;div
+          class=&quot;relative overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;span
+            class=&quot;absolute -right-4 -top-8 h-24 w-24 rounded-full bg-lime/[0.08] blur-2xl&quot;
+          /&gt;
+          &lt;p
+            class=&quot;relative text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Links in this view
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;relative mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            1
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;relative mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;12&quot;
+            &gt;
+              &lt;path
+                d=&quot;M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71&quot;
+              /&gt;
+            &lt;/svg&gt;
+             Your owned short links
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div
+          class=&quot;rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;p
+            class=&quot;text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Clicks in this page
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            18
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;12&quot;
+            &gt;
+              &lt;path
+                d=&quot;m3 17 6-6 4 4 8-8&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M15 7h6v6&quot;
+              /&gt;
+            &lt;/svg&gt;
+             Open a link for the full picture
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div
+          class=&quot;rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;p
+            class=&quot;text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Workspace pulse
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-3 flex items-center gap-2 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            &lt;span
+              class=&quot;h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_#c9f36a]&quot;
+            /&gt;
+            Live
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width..." type="TestingLibraryElementError">
+TestingLibraryElementError: Found multiple elements with the role &quot;textbox&quot; and name &quot;Search links&quot;
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;input
+  class=&quot;h-10 w-full rounded-lg border border-white/[0.08] bg-ink-950/75 pl-9 pr-3 text-xs text-paper outline-none placeholder:text-muted/45 focus:border-lime/50&quot;
+  placeholder=&quot;Search code or destination&quot;
+  value=&quot;&quot;
+/&gt;
+
+Ignored nodes: comments, script, style
+&lt;input
+  class=&quot;h-10 w-full rounded-lg border border-white/[0.08] bg-ink-950/75 pl-9 pr-3 text-xs text-paper outline-none placeholder:text-muted/45 focus:border-lime/50&quot;
+  placeholder=&quot;Search code or destination&quot;
+  value=&quot;&quot;
+/&gt;
+
+Ignored nodes: comments, script, style
+&lt;input
+  class=&quot;h-10 w-full rounded-lg border border-white/[0.08] bg-ink-950/75 pl-9 pr-3 text-xs text-paper outline-none placeholder:text-muted/45 focus:border-lime/50&quot;
+  placeholder=&quot;Search code or destination&quot;
+  value=&quot;&quot;
+/&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;animate-rise-in&quot;
+    &gt;
+      &lt;div
+        class=&quot;mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between&quot;
+      &gt;
+        &lt;div&gt;
+          &lt;p
+            class=&quot;mono text-[10px] uppercase tracking-[0.2em] text-lime&quot;
+          &gt;
+            Your workspace / 01
+          &lt;/p&gt;
+          &lt;h1
+            class=&quot;mt-3 text-4xl font-semibold tracking-[-0.07em] text-paper sm:text-[48px]&quot;
+          &gt;
+            The link ledger
+            &lt;span
+              class=&quot;text-lime&quot;
+            &gt;
+              .
+            &lt;/span&gt;
+          &lt;/h1&gt;
+          &lt;p
+            class=&quot;mt-2 max-w-lg text-sm leading-6 text-muted&quot;
+          &gt;
+            A small collection of links with a lot to say about where they go.
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;button
+          class=&quot;group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-bold text-ink-950 transition hover:bg-[#d6ff82]&quot;
+          type=&quot;button&quot;
+        &gt;
+          &lt;svg
+            aria-hidden=&quot;true&quot;
+            fill=&quot;none&quot;
+            height=&quot;17&quot;
+            stroke=&quot;currentColor&quot;
+            stroke-linecap=&quot;round&quot;
+            stroke-linejoin=&quot;round&quot;
+            stroke-width=&quot;1.7&quot;
+            viewBox=&quot;0 0 24 24&quot;
+            width=&quot;17&quot;
+          &gt;
+            &lt;path
+              d=&quot;M12 5v14M5 12h14&quot;
+            /&gt;
+          &lt;/svg&gt;
+          Create link
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;section
+        class=&quot;mb-6 grid gap-3 sm:grid-cols-3&quot;
+      &gt;
+        &lt;div
+          class=&quot;relative overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;span
+            class=&quot;absolute -right-4 -top-8 h-24 w-24 rounded-full bg-lime/[0.08] blur-2xl&quot;
+          /&gt;
+          &lt;p
+            class=&quot;relative text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Links in this view
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;relative mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            1
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;relative mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;12&quot;
+            &gt;
+              &lt;path
+                d=&quot;M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71&quot;
+              /&gt;
+            &lt;/svg&gt;
+             Your owned short links
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div
+          class=&quot;rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;p
+            class=&quot;text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Clicks in this page
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-3 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            18
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width=&quot;12&quot;
+            &gt;
+              &lt;path
+                d=&quot;m3 17 6-6 4 4 8-8&quot;
+              /&gt;
+              &lt;path
+                d=&quot;M15 7h6v6&quot;
+              /&gt;
+            &lt;/svg&gt;
+             Open a link for the full picture
+          &lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div
+          class=&quot;rounded-2xl border border-white/[0.07] bg-ink-900 p-5&quot;
+        &gt;
+          &lt;p
+            class=&quot;text-[11px] font-medium uppercase tracking-[0.12em] text-muted&quot;
+          &gt;
+            Workspace pulse
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-3 flex items-center gap-2 text-3xl font-semibold tracking-[-0.06em] text-paper&quot;
+          &gt;
+            &lt;span
+              class=&quot;h-2 w-2 rounded-full bg-lime shadow-[0_0_12px_#c9f36a]&quot;
+            /&gt;
+            Live
+          &lt;/p&gt;
+          &lt;span
+            class=&quot;mt-2 inline-flex items-center gap-1.5 text-[10px] text-muted/65&quot;
+          &gt;
+            &lt;svg
+              aria-hidden=&quot;true&quot;
+              fill=&quot;none&quot;
+              height=&quot;12&quot;
+              stroke=&quot;currentColor&quot;
+              stroke-linecap=&quot;round&quot;
+              stroke-linejoin=&quot;round&quot;
+              stroke-width=&quot;1.7&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              width...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/DashboardPage.test.tsx:71:28
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="12" failures="0" errors="0" time="3.2877201">
+    <testsuite name="src/lib/api.test.ts" timestamp="2026-12-01T01:10:12.059Z" hostname="LAPTOP-U4B8SAVF" tests="2" failures="0" errors="0" skipped="0" time="0.0246472">
+        <testcase classname="src/lib/api.test.ts" name="API client token refresh &gt; refreshes once for concurrent unauthorized requests and retries both with the rotated access token" time="0.0170399">
+        </testcase>
+        <testcase classname="src/lib/api.test.ts" name="API client token refresh &gt; clears the session and surfaces the API problem when refresh is rejected" time="0.0042121">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/AuthPages.test.tsx" timestamp="2026-12-01T01:10:12.067Z" hostname="LAPTOP-U4B8SAVF" tests="3" failures="0" errors="0" skipped="0" time="1.7019791">
+        <testcase classname="src/pages/AuthPages.test.tsx" name="authentication forms &gt; shows field-level errors for malformed login credentials without calling the API" time="0.5177059">
+        </testcase>
+        <testcase classname="src/pages/AuthPages.test.tsx" name="authentication forms &gt; enforces the API password minimum before registering" time="0.4716487">
+        </testcase>
+        <testcase classname="src/pages/AuthPages.test.tsx" name="authentication forms &gt; renders the server-provided registration error as a readable alert" time="0.7104414">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/DashboardPage.test.tsx" timestamp="2026-12-01T01:10:12.070Z" hostname="LAPTOP-U4B8SAVF" tests="4" failures="0" errors="0" skipped="0" time="1.1670013">
+        <testcase classname="src/pages/DashboardPage.test.tsx" name="dashboard &gt; renders the link ledger and loaded link data" time="0.2125802">
+        </testcase>
+        <testcase classname="src/pages/DashboardPage.test.tsx" name="dashboard &gt; shows a useful empty state for a new account" time="0.0380388">
+        </testcase>
+        <testcase classname="src/pages/DashboardPage.test.tsx" name="dashboard &gt; opens the create dialog and validates URL protocol before submitting" time="0.4340116">
+        </testcase>
+        <testcase classname="src/pages/DashboardPage.test.tsx" name="dashboard &gt; debounces search and requests the matching page" time="0.4794531">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/LinkDetailsPage.test.tsx" timestamp="2026-12-01T01:10:12.072Z" hostname="LAPTOP-U4B8SAVF" tests="2" failures="0" errors="0" skipped="0" time="0.2628578">
+        <testcase classname="src/pages/LinkDetailsPage.test.tsx" name="link details &gt; shows click activity and referrers from the typed stats response" time="0.2241002">
+            <system-err>
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/pages/LinkDetailsPage.test.tsx" name="link details &gt; shows an honest empty state when analytics have no clicks" time="0.0362373">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/NotFoundPage.test.tsx" timestamp="2026-12-01T01:10:12.074Z" hostname="LAPTOP-U4B8SAVF" tests="1" failures="0" errors="0" skipped="0" time="0.1312347">
+        <testcase classname="src/pages/NotFoundPage.test.tsx" name="not found page &gt; offers a clear way back to Linkly" time="0.1283313">
+        </testcase>
+    </testsuite>
+</testsuites>
