@@ -76,6 +76,10 @@ com.linkly
 │   ├── service      create, list, update, and delete use cases
 │   ├── validation   URL and alias checks
 │   └── idgen        short-code generation
+├── ratelimit
+│   ├── config       configurable token-bucket policies and bounded bucket cache
+│   ├── filter       endpoint filtering and RFC 7807 429 responses
+│   └── service      per-identity rate-limit decisions and rejection metrics
 └── redirect
     ├── cache        Caffeine cache entries and configuration
     ├── controller   public short-link redirects
@@ -84,6 +88,16 @@ com.linkly
 
 `controller` handles HTTP, `service` contains use-case logic, `repository` reads and
 writes the database, `entity` maps database tables, and `dto` defines API payloads.
+
+## Rate limits
+
+The backend applies in-memory token-bucket limits to registration (60 requests
+per hour per IP), login (10 requests per 15 minutes per IP and normalized
+email), and link creation (20 requests per hour per user). Redirects are not
+rate-limited. Rejections return an RFC 7807 response with status 429 and a
+`Retry-After` header. The limits are configurable under `linkly.rate-limit` in
+`application.yml`; the in-memory buckets are intended for a single backend
+instance.
 
 ## Project documentation
 

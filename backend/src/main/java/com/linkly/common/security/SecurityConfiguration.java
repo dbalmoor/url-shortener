@@ -1,6 +1,7 @@
 package com.linkly.common.security;
 
 import com.linkly.auth.jwt.JwtAuthenticationFilter;
+import com.linkly.ratelimit.filter.RateLimitFilter;
 import java.security.SecureRandom;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
@@ -36,6 +37,7 @@ public class SecurityConfiguration {
     SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             JwtAuthenticationFilter jwtAuthenticationFilter,
+            RateLimitFilter rateLimitFilter,
             RestAuthenticationEntryPoint authenticationEntryPoint,
             RestAccessDeniedHandler accessDeniedHandler) throws Exception {
         return http
@@ -58,6 +60,7 @@ public class SecurityConfiguration {
                         .anyRequest()
                         .permitAll())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterAfter(rateLimitFilter, JwtAuthenticationFilter.class)
                 .build();
     }
 

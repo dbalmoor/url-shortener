@@ -115,6 +115,22 @@ source of truth.
   0 failures, 0 errors, and 0 skipped. The Testcontainers PostgreSQL/Redis
   integration suites ran, including all 15 link tests.
 
+### M6 — Rate limiting (implemented and verified)
+
+- Added Bucket4j token buckets with a bounded Caffeine bucket cache. Registration
+  is limited to 60 requests/hour per IP, login to 10 requests/15 minutes per IP
+  and normalized email, and link creation to 20 requests/hour per user.
+- Redirect requests are excluded. Rejections return RFC 7807 ProblemDetail with
+  status 429 and `Retry-After`; Micrometer records rejections using endpoint-only
+  labels.
+- Added integration tests for registration/login/link-creation limits, separate
+  identities, bucket refill, redirect exclusion, and rejection metrics.
+- The existing 50-way alias-race integration test now sets a high test-only
+  link-creation limit so it continues testing database uniqueness independently
+  of the production rate limit.
+- With Docker available and JDK 25, `mvn -B -ntp clean verify` passed: 44 tests,
+  0 failures, 0 errors, and 0 skipped.
+
 ### Testcontainers resolution
 
 - Pinned Testcontainers to 1.21.4 in `backend/pom.xml`. Version 1.21.3 could not
@@ -140,15 +156,14 @@ source of truth.
   by 31. Do not copy a public/example key into deployment.
 - Check `docker compose ps` before assuming the backend is running. The last M3
   isolated validation backend has been removed.
-- Testcontainers 1.21.4 connected during the earlier M4 verification, but the
-  Docker engine was unavailable in the latest M5 test run. Confirm the test
-  summary shows zero skipped tests; do not treat `BUILD SUCCESS` alone as proof
-  that integration tests executed.
+- Testcontainers 1.21.4 connected during the latest M6 full verification.
+  Confirm the test summary shows zero skipped tests; do not treat `BUILD SUCCESS`
+  alone as proof that integration tests executed.
 
 ## Current working tree
 
 - Milestone changes are uncommitted. Preserve all existing edits and user changes;
   do not reset or discard files.
-- M5 changes are uncommitted. Preserve the pre-existing user edit to
-  `prompt.md`; do not reset or discard files.
-- M5 is verified. Do not start M6 until the user explicitly says "next".
+- M6 changes are uncommitted. Preserve existing user edits; do not reset or
+  discard files.
+- M6 is verified. Do not start M7 until the user explicitly says "next".

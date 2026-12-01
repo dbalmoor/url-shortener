@@ -85,6 +85,8 @@ class LinkIntegrationTest {
         registry.add("linkly.auth.jwt-secret", () -> JWT_SECRET);
         registry.add("linkly.analytics.ip-hash-salt", () -> IP_HASH_SALT);
         registry.add("linkly.link.own-host", () -> "localhost");
+        registry.add("linkly.rate-limit.link-create.capacity", () -> 1000);
+        registry.add("linkly.rate-limit.link-create.refill-tokens", () -> 1000);
     }
 
     @Autowired

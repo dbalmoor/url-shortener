@@ -32,6 +32,20 @@ linkly:
     scramble-key: ${ID_SCRAMBLE_KEY:}
   analytics:
     ip-hash-salt: ${IP_HASH_SALT:}
+  rate-limit:
+    bucket-cache-size: 100000
+    link-create:
+      capacity: 20
+      refill-tokens: 20
+      refill-period: PT1H
+    register:
+      capacity: 60
+      refill-tokens: 60
+      refill-period: PT1H
+    login:
+      capacity: 10
+      refill-tokens: 10
+      refill-period: PT15M
 
 management:
   endpoints:
