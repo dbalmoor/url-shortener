@@ -35,10 +35,40 @@ const queryClient = new QueryClient({
 })
 
 function ProtectedLayout() {
-  const { tokens, signOut } = useAuth()
+  const { tokens, isRestoring, restoreError, retryRestore, signOut } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
   const [logoutError, setLogoutError] = useState('')
+
+  if (isRestoring) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-ink-950 text-paper">
+        <p role="status" className="text-sm text-muted">Restoring your session...</p>
+      </main>
+    )
+  }
+
+  if (!tokens && restoreError) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-ink-950 px-5 text-paper">
+        <section className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-ink-900 p-6">
+          <p role="alert" className="mb-4 text-sm text-coral">
+            We could not restore your session: {restoreError}
+          </p>
+          <button
+            type="button"
+            onClick={() => void retryRestore()}
+            className="rounded-xl bg-lime px-4 py-2 text-sm font-semibold text-ink-950"
+          >
+            Retry
+          </button>
+          <Link to="/login" className="ml-4 text-sm text-muted hover:text-paper">
+            Sign in
+          </Link>
+        </section>
+      </main>
+    )
+  }
 
   if (!tokens) {
     return <Navigate to="/login" replace state={{ from: location }} />

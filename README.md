@@ -43,6 +43,108 @@ Requirements: Docker Compose, Java 21, Maven, and Node.js.
 The frontend reads `VITE_API_BASE_URL` from its environment. Do not commit `.env`
 files or place production credentials in the repository.
 
+## Authentication session
+
+The access token remains in memory and expires after 15 minutes. The rotating
+refresh token is stored in `sessionStorage`, allowing the app to restore the
+session after a page reload in the same tab. It is cleared on sign-out or when
+the server rejects it; it does not persist after the tab session ends.
+`sessionStorage` is readable by JavaScript, so an XSS vulnerability could expose
+the refresh token. The backend stores only a hash of each refresh token.
+
+## Observability and performance testing
+
+The backend adds `X-Request-ID` to each response and includes request, trace,
+and span IDs in log lines. Server errors are logged with their request ID.
+Prometheus and Grafana, plus a local Jaeger trace viewer, run only in the
+`observability` Compose profile and bind to localhost:
+
+```powershell
+$env:TRACING_SAMPLING_PROBABILITY = '1.0'
+docker compose --profile observability up --build -d
+Remove-Item Env:\TRACING_SAMPLING_PROBABILITY
+```
+
+Open Prometheus at <http://localhost:9090>, Grafana at
+<http://localhost:3000>, and Jaeger at <http://localhost:16686>. Grafana is a
+local read-only dashboard. Tracing is sampled at 0% in the regular stack to
+avoid exporting spans when the local collector is not running.
+
+Run backend tests and enforce coverage from `backend`:
+
+```powershell
+mvn -B -ntp clean verify
+```
+
+The JaCoCo report is written to `backend/target/site/jacoco/index.html`.
+`verify` enforces at least 70% line coverage overall and 100% line coverage for
+ID generation and URL validation.
+
+For a local redirect load test, start the Compose stack and use a dedicated
+local Linkly account. The script creates and warms one link, runs a 95% cached
+redirect / 5% cache-miss mix ramping to 200 requests per second, then soft-deletes
+the test link. It prints the measured cache-hit ratio; k6 reports hit/miss p95
+latencies and fails the run if the configured targets are missed. Do not use
+this script against a hosted service.
+
+```powershell
+$env:K6_EMAIL = Read-Host 'Local load-test account email'
+$securePassword = Read-Host 'Local load-test account password' -AsSecureString
+$credential = New-Object System.Management.Automation.PSCredential('k6', $securePassword)
+$env:K6_PASSWORD = $credential.GetNetworkCredential().Password
+docker compose --profile loadtest run --rm k6 run /scripts/redirect.js
+Remove-Item Env:\K6_EMAIL, Env:\K6_PASSWORD
+```
+
+An isolated local Compose run completed 20,100 redirect iterations at the
+configured peak rate of 200 requests/second, with no dropped or interrupted
+iterations. The measured cache-hit ratio was 95.00%; hit p95 was 2.06 ms and
+miss p95 was 7.72 ms. All 20,103 checks passed and no HTTP requests failed.
+These are local development measurements, not production capacity guarantees.
+
+## Free-tier deployment (M9)
+
+The backend image uses a JDK build stage and a non-root JRE runtime, with JVM
+flags sized for a 512 MB container. The application uses a small Hikari pool for
+a database that may suspend and supports Upstash Redis password authentication
+and TLS. `/actuator/health` is the Render health-check path.
+
+Before creating provider accounts, re-check current free-tier limits, card
+requirements, and terms on each provider's own pricing page. Do not rely on old
+quotas from comparison articles. In particular, check Neon, Upstash, Render,
+GitHub Actions/GHCR, and Vercel Hobby's current usage restrictions. Keep a
+keep-alive monitor off unless its usage fits the current Render allowance.
+
+### Provider setup
+
+1. **Neon:** create PostgreSQL in a region near Render. Use the pooled endpoint
+   as `SPRING_DATASOURCE_URL` with `sslmode=require`; configure
+   `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` separately.
+2. **Upstash:** create Redis near Render, enable TLS, and set
+   `SPRING_DATA_REDIS_HOST`, `SPRING_DATA_REDIS_PORT`,
+   `SPRING_DATA_REDIS_PASSWORD`, and `SPRING_DATA_REDIS_SSL_ENABLED=true`.
+3. **Render:** create an image-backed Web Service for
+   `ghcr.io/<owner>/linkly-backend:<commit-sha>`, select the eligible free plan,
+   and set the health-check path to `/actuator/health`. Configure the Neon,
+   Upstash, and application variables in the Render dashboard:
+   `JWT_SECRET`, `IP_HASH_SALT`, `ID_SCRAMBLE_KEY`, `CORS_ALLOWED_ORIGIN`, and
+   `LINKLY_PUBLIC_HOST` as well as the database and Redis variables. Keep
+   `ID_SCRAMBLE_KEY` stable. If the GHCR package is private, configure a
+   read-only registry credential in Render.
+4. **GitHub Actions:** add the Render deploy-hook URL as the repository secret
+   `RENDER_DEPLOY_HOOK_URL`. The `main` branch workflow verifies the backend,
+   publishes a commit-SHA image to GHCR, then triggers Render to deploy that
+   exact image. The hook URL is a secret; never put it in this repository.
+5. **Vercel Hobby:** import the repository, set the project root to `frontend`,
+   build command to `npm run build`, output directory to `dist`, and
+   `VITE_API_BASE_URL` to the Render service origin. Set Render's
+   `CORS_ALLOWED_ORIGIN` to the exact Vercel production origin, then redeploy.
+
+Finally, register from the live frontend, create a short link, and open it to
+confirm the redirect reaches the backend. The first request may take a minute
+while the free backend or database wakes. Do not test load limits against the
+hosted free services; keep k6 runs local.
+
 ## Backend package structure
 
 Backend code is grouped by feature first, then by responsibility:
@@ -66,6 +168,7 @@ com.linkly
 │   ├── repository   daily rollup queries
 │   └── service      async capture, batch writer, rollups, and stats
 ├── common
+│   ├── observability request ID filter and log correlation
 │   └── security     shared Spring Security configuration and handlers
 ├── link
 │   ├── controller   link HTTP endpoints

@@ -233,7 +233,7 @@ Error codes: 400 validation, 401 unauthenticated, 404 not found or not yours, 40
 ## 10. Frontend design
 
 - **Pages:** Login, Register, Dashboard, Create link (modal), Link details (line chart + referrer table), 404.
-- **State:** TanStack Query for server data; access token in memory, refresh token in an `HttpOnly` cookie is ideal, but because the API is on another domain, the simpler option is to keep the refresh token in memory and re-login after a page reload. Pick one and note it in the README.
+- **State:** TanStack Query for server data; the access token stays in memory and the rotating refresh token is stored in `sessionStorage` to restore the session after a page reload in the same tab. This is JavaScript-readable and therefore exposed to XSS; an `HttpOnly` cookie would reduce that risk but requires cross-origin cookie support. The refresh token is cleared on sign-out or server rejection and does not persist after the tab session ends.
 - **UX for free hosting:** if the first API call takes over 3 seconds, show "Waking up the server, this can take up to a minute" instead of an error.
 - **Config:** `VITE_API_BASE_URL` environment variable.
 
@@ -293,11 +293,12 @@ management.endpoints.web.exposure.include: health,info,prometheus
 ### Deployment steps (Render + Neon + Upstash + Vercel)
 
 1. **Neon:** create a project, copy the **pooled** connection string. Add as `SPRING_DATASOURCE_URL`, `..._USERNAME`, `..._PASSWORD` (convert it to a JDBC URL).
-2. **Upstash:** create a Redis database, copy host, port and password (TLS on). Add as `SPRING_DATA_REDIS_*`.
-3. **Render:** New Web Service from your GitHub repo, Runtime = Docker, instance type = Free. Set environment variables: DB, Redis, `JWT_SECRET`, `IP_HASH_SALT`, `ID_SCRAMBLE_KEY`, `CORS_ALLOWED_ORIGIN`, `JAVA_TOOL_OPTIONS` with the flags from section 11. Health check path: `/actuator/health`.
-4. **Vercel (or Cloudflare Pages):** import the repo, root = `frontend`, build = `npm run build`, output = `dist`, env `VITE_API_BASE_URL` = your Render URL.
-5. Set Render's `CORS_ALLOWED_ORIGIN` to the Vercel URL. Redeploy.
-6. Put both public URLs at the top of the README. Add a note: "First request may take about a minute (free tier)."
+2. **Upstash:** create a Redis database, copy host, port and password, and enable TLS. Add `SPRING_DATA_REDIS_HOST`, `SPRING_DATA_REDIS_PORT`, `SPRING_DATA_REDIS_PASSWORD`, and `SPRING_DATA_REDIS_SSL_ENABLED=true`.
+3. **GitHub Actions + GHCR:** after backend verification succeeds on `main`, build the backend image from `backend/`, publish an immutable commit-SHA tag to GHCR, and call the Render deploy hook with that image reference. Keep `RENDER_DEPLOY_HOOK_URL` in GitHub Actions secrets.
+4. **Render:** create an image-backed Web Service using the GHCR image. Set the current free plan only after checking its terms. Configure DB, Redis, `JWT_SECRET`, `IP_HASH_SALT`, `ID_SCRAMBLE_KEY`, `CORS_ALLOWED_ORIGIN`, and `LINKLY_PUBLIC_HOST` as service environment variables. Set health check path to `/actuator/health`. The Docker image already supplies the section 11 JVM flags; do not duplicate them in `JAVA_TOOL_OPTIONS`.
+5. **Vercel (or Cloudflare Pages):** import the repo, root = `frontend`, build = `npm run build`, output = `dist`, and set `VITE_API_BASE_URL` to the Render URL.
+6. Set Render's `CORS_ALLOWED_ORIGIN` to the Vercel production origin. Redeploy the frontend after setting its API URL.
+7. Put both public URLs at the top of the README. Add a note: "First request may take about a minute (free tier)." Re-check each provider's current free-tier and card requirements on its own pricing page before sign-up.
 
 ---
 

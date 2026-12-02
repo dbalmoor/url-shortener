@@ -38,7 +38,9 @@ source of truth.
   errors, and springdoc Swagger endpoints.
 - Refresh rotates tokens. Reuse of a revoked token revokes all refresh tokens for
   that user. The refresh transaction commits revocation before returning 401.
-- Tokens are returned as JSON; frontend is expected to keep them in memory.
+- Tokens are returned as JSON. The access token stays in memory; the frontend
+  stores the rotating refresh token in `sessionStorage` so a page reload in the
+  same tab can restore the session.
 - Auth code is organized under `auth/controller`, `dto`, `entity`, `exception`,
   `jwt`, `repository`, `security`, `service`, and `util`; shared security config
   is under `common/security`.
@@ -136,13 +138,25 @@ source of truth.
 - Added the React/Vite/TypeScript application with a responsive dark-studio
   visual style, authentication pages, protected routing, dashboard link
   management, link analytics, and a not-found page.
-- Added a typed API client with in-memory access/refresh tokens and
-  single-flight refresh/retry behavior; secrets are not persisted in browser
-  storage.
+- Added a typed API client with an in-memory access token, a refresh token
+  persisted in `sessionStorage`, and single-flight refresh/retry behavior.
+  Reloads restore the session; the refresh token is cleared on sign-out or
+  server rejection.
+- Dashboard short links use the configured API/backend origin, so local clicks
+  reach the redirect endpoint rather than Vite's not-found route.
+- Added a dashboard delete action with confirmation, API error display, and
+  link-list refresh; deleted codes remain reserved by the backend's soft-delete
+  contract.
 - Added focused Vitest coverage for authentication, dashboard, link details,
   not-found navigation, and concurrent/failed token refresh.
 - Standalone validation passed: dependency install, production build, lint,
   all 12 tests (5 files), and an HTTP 200 probe of `/register`.
+- After the short-link URL correction and delete UI, build and lint passed and
+  all 15 tests passed (5 files); tests cover the backend-origin URL and delete
+  confirmation/success/error paths.
+- After adding refresh-session restoration across page reloads, all 19 frontend
+  tests passed (6 files), lint passed, and the production build passed. The
+  latest JUnit report is `frontend/test-evidence/m7-vitest.xml`.
 - A live Compose smoke flow verified registration/login, link creation, 302
   redirect, link details, and stats; backend Actuator health returned UP.
 - Evidence and the repeatable validation plan are in
@@ -165,6 +179,51 @@ source of truth.
 - The Flyway Maven metadata 401 warning may still appear; it did not prevent the
   build or tests.
 
+### M8 — Quality, load testing, and observability (implemented and verified)
+
+- Added JaCoCo gates for at least 70% overall line coverage and 100% coverage
+  for link ID generation and URL validation. The latest `mvn -B -ntp clean
+  verify` passed all 52 tests with 0 failures, errors, or skips; overall line
+  coverage was 88.86%, and the required classes reached 100%.
+- Added a request-ID filter that validates or generates `X-Request-ID`, places
+  it in MDC, echoes it in responses, and logs server errors. Log patterns carry
+  request, trace, and span IDs.
+- Added Micrometer/OpenTelemetry tracing and optional local Prometheus, Grafana,
+  and Jaeger Compose services. A runtime check returned backend health UP,
+  echoed a supplied request ID, scraped Prometheus successfully, found the
+  provisioned dashboard, and observed Linkly traces in Jaeger.
+- Added a k6 redirect workload with a 95% cached / 5% miss mix and a peak target
+  of 200 requests/second. In an isolated local Compose project it completed
+  20,100 iterations with no dropped or interrupted iterations: 95.00% measured
+  cache hits, 2.06 ms hit p95, 7.72 ms miss p95, 100% checks, and zero failed
+  HTTP requests. The temporary account, database, and test link were isolated
+  from the existing project stack.
+- The Docker image build cannot provide its Testcontainers tests with the host
+  Docker socket; its in-image Maven package step skipped those integration
+  tests. The standalone Maven verification ran all 52 tests locally with Docker
+  available, including the integration suites.
+- Added repeatable instructions and measured results to README; detailed
+  evidence is in `backend/test-evidence/M8-verification.md`.
+
+### M9 — Deployment preparation (repository changes implemented; live smoke test pending)
+
+- Confirmed the existing `backend/Dockerfile` already builds with JDK 21, runs
+  from a JRE image as a non-root user, and applies the 512 MB JVM flags.
+- Added the design's Hikari settings, Tomcat thread limit, `info` actuator
+  exposure, and Upstash Redis password/TLS environment configuration.
+- Extended the GitHub workflow to run backend verification on pushes and pull
+  requests. A successful push to `main` builds and pushes a commit-SHA image to
+  GHCR, then calls the Render deploy hook with that exact image reference.
+- Chose the GHCR image-backed Render service, with Vercel for the frontend, as
+  approved by the user. Updated design and README deployment steps accordingly.
+- Verification passed: all 52 backend tests with 0 failures, errors, or skips;
+  JaCoCo gates; `docker compose config --quiet`; production Docker image build
+  and inspection; and `git diff --check`. Evidence is in
+  `backend/test-evidence/M9-verification.md`.
+- The live deployment and end-to-end frontend smoke test remain pending the
+  user's Neon, Upstash, Render, Vercel, and GitHub Actions configuration. No
+  hosted credentials or secrets were requested or stored.
+
 ## Local setup reminders
 
 - Copy `.env.example` to `.env`; configure `POSTGRES_PASSWORD` to match the
@@ -183,7 +242,7 @@ source of truth.
 
 ## Current working tree
 
-- M0–M7 changes are uncommitted. Preserve all existing edits and user changes;
-  do not reset or discard files.
-- M7 is verified. Do not start the next milestone until the user explicitly says
-  "next".
+- M0–M9 repository changes are uncommitted. Preserve all existing edits and
+  user changes; do not reset or discard files.
+- M8 is verified. M9's live deployment acceptance is pending. Do not start M10
+  until the live flow is verified and the user explicitly says "next".

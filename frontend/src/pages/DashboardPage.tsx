@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon'
-import { ApiError, linksApi, type CreateLinkInput, type LinkItem } from '../lib/api'
+import { ApiError, getShortLinkUrl, linksApi, type CreateLinkInput, type LinkItem } from '../lib/api'
 import { useExpiryStatus } from '../lib/useExpiryStatus'
 
 const pageSize = 10
@@ -35,8 +35,16 @@ function StatusBadge({ link }: { link: LinkItem }) {
   )
 }
 
-function LinkRow({ link }: { link: LinkItem }) {
-  const shortUrl = `${window.location.origin}/${link.code}`
+function LinkRow({
+  link,
+  onDelete,
+  isDeleting,
+}: {
+  link: LinkItem
+  onDelete(link: LinkItem): void
+  isDeleting: boolean
+}) {
+  const shortUrl = getShortLinkUrl(link.code)
   return (
     <tr className="group border-b border-white/[0.055] transition hover:bg-white/[0.025]">
       <td className="py-4 pl-5 pr-3">
@@ -68,6 +76,17 @@ function LinkRow({ link }: { link: LinkItem }) {
       <td className="mono px-3 py-4 text-right text-xs text-paper/80">{link.clickCount.toLocaleString()}</td>
       <td className="whitespace-nowrap px-5 py-4 text-right text-xs text-muted">
         {new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(link.createdAt))}
+      </td>
+      <td className="px-4 py-4 text-right">
+        <button
+          type="button"
+          aria-label={`Delete ${link.code}`}
+          disabled={isDeleting}
+          onClick={() => onDelete(link)}
+          className="rounded-lg border border-coral/20 px-3 py-1.5 text-[11px] font-medium text-coral transition hover:border-coral/40 hover:bg-coral/[0.08] disabled:opacity-50"
+        >
+          Delete
+        </button>
       </td>
     </tr>
   )
@@ -240,11 +259,14 @@ function LoadingRows() {
 }
 
 export function DashboardPage() {
+  const queryClient = useQueryClient()
   const [query, setQuery] = useState('')
   const [debouncedQuery, setDebouncedQuery] = useState('')
   const [page, setPage] = useState(0)
   const [sort, setSort] = useState('createdAt,desc')
   const [isCreateOpen, setIsCreateOpen] = useState(false)
+  const [linkToDelete, setLinkToDelete] = useState<LinkItem | null>(null)
+  const [deleteError, setDeleteError] = useState('')
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -259,11 +281,35 @@ export function DashboardPage() {
     queryFn: () => linksApi.list({ page, size: pageSize, sort, query: debouncedQuery }),
     placeholderData: (previous) => previous,
   })
+  const deleteLink = useMutation({
+    mutationFn: (code: string) => linksApi.delete(code),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['links'] })
+      setLinkToDelete(null)
+    },
+    onError: (error) => {
+      setDeleteError(error instanceof ApiError ? error.message : 'Could not delete this link.')
+    },
+  })
   const links = linksQuery.data?.content ?? []
   const pageClicks = links.reduce((total, link) => total + link.clickCount, 0)
 
   function openCreate() {
     setIsCreateOpen(true)
+  }
+
+  function openDelete(link: LinkItem) {
+    deleteLink.reset()
+    setDeleteError('')
+    setLinkToDelete(link)
+  }
+
+  function closeDelete() {
+    if (!deleteLink.isPending) {
+      setLinkToDelete(null)
+      setDeleteError('')
+      deleteLink.reset()
+    }
   }
 
   return (
@@ -374,10 +420,18 @@ export function DashboardPage() {
                     <th scope="col" className="px-3 py-3">Status</th>
                     <th scope="col" className="px-3 py-3 text-right">Clicks</th>
                     <th scope="col" className="px-5 py-3 text-right">Created</th>
+                    <th scope="col" className="px-4 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {links.map((link) => <LinkRow key={link.code} link={link} />)}
+                  {links.map((link) => (
+                    <LinkRow
+                      key={link.code}
+                      link={link}
+                      onDelete={openDelete}
+                      isDeleting={deleteLink.isPending && deleteLink.variables === link.code}
+                    />
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -414,6 +468,53 @@ export function DashboardPage() {
         )}
       </section>
       {isCreateOpen && <CreateLinkModal onClose={() => setIsCreateOpen(false)} />}
+      {linkToDelete && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) closeDelete()
+          }}
+        >
+          <section
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="delete-link-title"
+            aria-describedby="delete-link-description"
+            className="animate-rise-in w-full max-w-[440px] rounded-t-[26px] border border-white/[0.1] bg-ink-900 p-6 shadow-[0_30px_100px_rgba(0,0,0,.7)] sm:rounded-[26px] sm:p-8"
+          >
+            <p className="mono text-[10px] uppercase tracking-[0.2em] text-coral">Confirm deletion</p>
+            <h2 id="delete-link-title" className="mt-3 text-2xl font-semibold tracking-[-0.06em] text-paper">
+              Delete /{linkToDelete.code}?
+            </h2>
+            <p id="delete-link-description" className="mt-3 text-sm leading-6 text-muted">
+              This link will be removed from your dashboard and stop redirecting. Its code stays reserved.
+            </p>
+            {deleteError && (
+              <p role="alert" className="mt-4 rounded-xl border border-coral/20 bg-coral/[0.08] px-4 py-3 text-sm text-coral">
+                {deleteError}
+              </p>
+            )}
+            <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={closeDelete}
+                disabled={deleteLink.isPending}
+                className="h-11 rounded-xl border border-white/[0.1] px-5 text-sm font-medium text-muted transition hover:border-white/20 hover:text-paper disabled:opacity-50"
+              >
+                Cancel deletion
+              </button>
+              <button
+                type="button"
+                onClick={() => deleteLink.mutate(linkToDelete.code)}
+                disabled={deleteLink.isPending}
+                className="h-11 rounded-xl bg-coral px-5 text-sm font-bold text-ink-950 transition hover:bg-coral/80 disabled:opacity-50"
+              >
+                {deleteLink.isPending ? 'Deleting…' : 'Confirm delete'}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   )
 }

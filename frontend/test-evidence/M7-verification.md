@@ -8,12 +8,29 @@ The standalone validation plan completed with all four assertions passing:
 | --- | --- |
 | `npm run build` | Passed |
 | `npm run lint` | Passed |
-| `npm run test:evidence` | 12 passed, 0 failed, 0 skipped across 5 files |
+| `npm run test:evidence` | 15 passed, 0 failed, 0 skipped across 5 files |
 | Vite `/register` route | HTTP 200 |
 
 The test command writes the JUnit report to [m7-vitest.xml](./m7-vitest.xml).
 The complete validator output is [standalone-result.json](../.tsupgrader/runtime-validation/standalone-result.json),
 using the repeatable plan at [eval-plan.json](../.tsupgrader/runtime-validation/eval-plan.json).
+That standalone result predates the session-persistence follow-up below.
+
+## Session-persistence follow-up
+
+The access token stays in memory. The rotating refresh token is stored in
+`sessionStorage` and exchanged on app startup so a reload in the same tab
+restores the session. Invalid refresh tokens are cleared; temporary API failures
+preserve the stored token and show a retryable error.
+
+Latest frontend verification after this change: 19 tests passed across 6 files.
+The tests cover reload restoration, refresh-token rotation, invalid tokens, and
+temporary API failure handling. The JUnit report above contains this latest run.
+
+After fixing dashboard short-link URLs and adding confirmed soft deletion, the
+frontend tests (15 passed), lint, and production build were rerun successfully.
+Dashboard tests cover the backend-origin short-link URL, delete cancellation,
+successful deletion/list refresh, and API error handling.
 
 Commands to rerun from `frontend`:
 

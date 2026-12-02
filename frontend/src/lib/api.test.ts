@@ -3,6 +3,7 @@ import {
   ApiError,
   getSessionTokens,
   linksApi,
+  restoreSession,
   setSessionTokens,
   type SessionTokens,
 } from './api'
@@ -35,7 +36,38 @@ describe('API client token refresh', () => {
 
   afterEach(() => {
     setSessionTokens(null)
+    sessionStorage.clear()
     vi.unstubAllGlobals()
+  })
+
+  it('restores a session from tab storage and persists the rotated refresh token', async () => {
+    setSessionTokens(null)
+    sessionStorage.setItem('linkly.refreshToken', 'stored-refresh-token')
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      expect(JSON.parse(String(init?.body))).toEqual({ refreshToken: 'stored-refresh-token' })
+      return jsonResponse(refreshedTokens)
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    await expect(restoreSession()).resolves.toEqual(refreshedTokens)
+
+    expect(getSessionTokens()).toEqual(refreshedTokens)
+    expect(sessionStorage.getItem('linkly.refreshToken')).toBe('rotated-refresh-token')
+  })
+
+  it('clears an invalid stored refresh token but keeps it when the API is temporarily unavailable', async () => {
+    setSessionTokens(null)
+    sessionStorage.setItem('linkly.refreshToken', 'invalid-refresh-token')
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ status: 401, title: 'Unauthorized' }, 401)))
+
+    await expect(restoreSession()).resolves.toBeNull()
+    expect(sessionStorage.getItem('linkly.refreshToken')).toBeNull()
+
+    sessionStorage.setItem('linkly.refreshToken', 'stored-refresh-token')
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ status: 503, title: 'Unavailable' }, 503)))
+
+    await expect(restoreSession()).rejects.toMatchObject({ status: 503 })
+    expect(sessionStorage.getItem('linkly.refreshToken')).toBe('stored-refresh-token')
   })
 
   it('refreshes once for concurrent unauthorized requests and retries both with the rotated access token', async () => {

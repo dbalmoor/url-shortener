@@ -55,6 +55,7 @@ export class ApiError extends Error {
 }
 
 const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080').replace(/\/+$/, '')
+const refreshTokenStorageKey = 'linkly.refreshToken'
 const sessionListeners = new Set<() => void>()
 const wakeListeners = new Set<() => void>()
 let sessionTokens: SessionTokens | null = null
@@ -63,13 +64,38 @@ let firstRequestStarted = false
 let firstRequestCompleted = false
 let wakingUp = false
 
+export function getShortLinkUrl(code: string) {
+  return `${apiBaseUrl}/${encodeURIComponent(code)}`
+}
+
 export function getSessionTokens() {
   return sessionTokens
 }
 
 export function setSessionTokens(tokens: SessionTokens | null) {
   sessionTokens = tokens
+  if (tokens) {
+    sessionStorage.setItem(refreshTokenStorageKey, tokens.refreshToken)
+  } else {
+    sessionStorage.removeItem(refreshTokenStorageKey)
+  }
   sessionListeners.forEach((listener) => listener())
+}
+
+export async function restoreSession(): Promise<SessionTokens | null> {
+  const refreshToken = sessionStorage.getItem(refreshTokenStorageKey)
+  if (!refreshToken) {
+    return null
+  }
+
+  try {
+    return await refreshSession()
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) {
+      return null
+    }
+    throw error
+  }
 }
 
 export function subscribeToSession(listener: () => void) {
@@ -152,7 +178,7 @@ async function refreshSession(): Promise<SessionTokens> {
     return refreshRequest
   }
 
-  const refreshToken = sessionTokens?.refreshToken
+  const refreshToken = sessionTokens?.refreshToken ?? sessionStorage.getItem(refreshTokenStorageKey)
   if (!refreshToken) {
     throw new ApiError('Your session has expired. Please sign in again.', 401)
   }
@@ -167,8 +193,11 @@ async function refreshSession(): Promise<SessionTokens> {
       body: JSON.stringify({ refreshToken }),
     })
     if (!response.ok) {
-      setSessionTokens(null)
-      throw await readApiError(response)
+      const error = await readApiError(response)
+      if (response.status === 401) {
+        setSessionTokens(null)
+      }
+      throw error
     }
     const tokens = (await response.json()) as SessionTokens
     setSessionTokens(tokens)

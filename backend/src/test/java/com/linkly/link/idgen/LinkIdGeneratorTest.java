@@ -4,7 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
+import org.springframework.jdbc.core.JdbcTemplate;
 import java.math.BigInteger;
 import java.util.HashSet;
 import java.util.Set;
@@ -13,6 +17,44 @@ import org.junit.jupiter.api.Test;
 class LinkIdGeneratorTest {
 
     private static final BigInteger MULTIPLIER = new BigInteger("12345678901234567");
+    private static final String NEXT_ID_SQL = "SELECT nextval('link_id_seq')";
+
+    @Test
+    void nextCombinesTheDatabaseSequenceAndScrambledCode() {
+        JdbcTemplate jdbcTemplate = mock(JdbcTemplate.class);
+        when(jdbcTemplate.queryForObject(NEXT_ID_SQL, Long.class)).thenReturn(42L);
+        LinkIdGenerator generator = new LinkIdGenerator(jdbcTemplate, MULTIPLIER.toString());
+
+        GeneratedLinkId generated = generator.next();
+
+        assertEquals(42L, generated.id());
+        assertEquals(LinkIdGenerator.codeFor(42L, MULTIPLIER), generated.code());
+        verify(jdbcTemplate).queryForObject(NEXT_ID_SQL, Long.class);
+    }
+
+    @Test
+    void rejectsMissingOrMalformedScrambleKey() {
+        JdbcTemplate jdbcTemplate = mock(JdbcTemplate.class);
+
+        assertThrows(IllegalStateException.class, () -> new LinkIdGenerator(jdbcTemplate, "").next());
+        assertThrows(IllegalStateException.class, () -> new LinkIdGenerator(jdbcTemplate, null).next());
+    }
+
+    @Test
+    void rejectsInvalidScrambleKeyBeforeReadingSequence() {
+        JdbcTemplate jdbcTemplate = mock(JdbcTemplate.class);
+        LinkIdGenerator generator = new LinkIdGenerator(jdbcTemplate, "2");
+
+        assertThrows(IllegalStateException.class, generator::next);
+    }
+
+    @Test
+    void rejectsNullDatabaseSequenceResult() {
+        JdbcTemplate jdbcTemplate = mock(JdbcTemplate.class);
+        when(jdbcTemplate.queryForObject(NEXT_ID_SQL, Long.class)).thenReturn(null);
+
+        assertThrows(IllegalStateException.class, () -> new LinkIdGenerator(jdbcTemplate, "12345").nextId());
+    }
 
     @Test
     void scrambledMappingIsBijectiveForASampleRange() {
