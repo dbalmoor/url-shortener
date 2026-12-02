@@ -205,7 +205,7 @@ source of truth.
 - Added repeatable instructions and measured results to README; detailed
   evidence is in `backend/test-evidence/M8-verification.md`.
 
-### M9 — Deployment preparation (repository changes implemented; live smoke test pending)
+### M9 — Deployment on free tiers (implemented and live flow verified)
 
 - Confirmed the existing `backend/Dockerfile` already builds with JDK 21, runs
   from a JRE image as a non-root user, and applies the 512 MB JVM flags.
@@ -220,9 +220,27 @@ source of truth.
   JaCoCo gates; `docker compose config --quiet`; production Docker image build
   and inspection; and `git diff --check`. Evidence is in
   `backend/test-evidence/M9-verification.md`.
-- The live deployment and end-to-end frontend smoke test remain pending the
-  user's Neon, Upstash, Render, Vercel, and GitHub Actions configuration. No
-  hosted credentials or secrets were requested or stored.
+- GitHub Actions run 7, attempt 2, passed after the Render deploy-hook secret
+  was configured. The backend is live on Render and its health endpoint reports
+  UP. The user confirmed the deployed Vercel frontend can create and open a
+  short link end to end after aligning the CORS origin.
+- The initial browser console showed a harmless favicon 404 and a CORS preflight
+  rejection. The CORS issue was resolved; the favicon response does not affect
+  app behavior. No hosted credentials or secrets were requested or stored.
+
+### M10 — README and polish (implemented; Vercel routing awaiting deploy)
+
+- Added the live frontend/backend URLs, feature list, Mermaid architecture and
+  ER diagrams, ADR summary, setup and test commands, measured k6 results,
+  screenshots, and known limitations to README.
+- Captured public sign-in and registration pages without account or personal
+  data under `docs/screenshots/`.
+- A direct visit to the deployed `/register` route returned Vercel 404 even
+  though in-app navigation worked. Added `frontend/vercel.json` to rewrite SPA
+  routes to `index.html`; a new Vercel deployment is needed before confirming
+  direct-route behavior on the live site.
+- Frontend validation passed: all 19 Vitest tests, the production build, Vercel
+  rewrite JSON validation, and `git diff --check`.
 
 ## Local setup reminders
 
@@ -242,7 +260,8 @@ source of truth.
 
 ## Current working tree
 
-- M0–M9 repository changes are uncommitted. Preserve all existing edits and
-  user changes; do not reset or discard files.
-- M8 is verified. M9's live deployment acceptance is pending. Do not start M10
-  until the live flow is verified and the user explicitly says "next".
+- M0–M9 implementation is committed and pushed. M9 live-verification notes
+  and M10 README, screenshot, and Vercel routing updates are uncommitted; retain
+  these changes.
+- M9 is live and verified. M10 is complete locally; confirm Vercel direct-route
+  behavior after the frontend redeploy.

@@ -31,9 +31,18 @@ The Docker image build's Maven `package` phase cannot access the host Docker
 socket, so Docker-backed Testcontainers cases are skipped inside that build.
 The standalone Maven verification above ran all 52 tests with Docker available.
 
-## Pending hosted validation
+## Hosted validation
 
-The GitHub Actions publish/deploy workflow was not triggered during this
-verification. Live validation still requires provider setup and secrets entered
-directly into the Neon, Upstash, Render, Vercel, and GitHub dashboards. No
-secrets belong in this repository or in this evidence file.
+GitHub Actions run 7, attempt 2, completed successfully after the
+`RENDER_DEPLOY_HOOK_URL` repository secret was configured. Backend verification,
+GHCR image publication, and the Render deploy-hook step passed.
+
+The user confirmed that Render's `/actuator/health` returned `UP` and that the
+deployed Vercel frontend successfully registered/logged in, created a short
+link, and opened it through the redirect flow. An initial CORS preflight error
+was resolved by aligning `CORS_ALLOWED_ORIGIN` with the frontend origin. The
+browser's favicon 404 was non-blocking.
+
+Manual end-to-end validation was reported by the user; no secrets or connection
+strings were included in this evidence. The Vercel deployment-specific hostname
+may change; use the stable production domain for `CORS_ALLOWED_ORIGIN`.

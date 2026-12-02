@@ -2,6 +2,71 @@
 
 Linkly is a URL shortener with per-user link management and click analytics.
 
+**Live:** [Frontend](https://url-shortener-pi-lilac.vercel.app) ·
+[Backend health](https://linkly-api-066k.onrender.com/actuator/health) ·
+[Swagger UI](https://linkly-api-066k.onrender.com/swagger-ui.html)
+
+The backend and database may sleep on their free tiers. The first request after
+idle can take about a minute.
+
+## Features
+
+- Register and sign in with JWT access tokens and rotating refresh tokens.
+- Create generated short links or unique custom aliases; set expiry and manage
+  links with owner-scoped list, search, update, and soft-delete operations.
+- Redirect with HTTP 302 using Caffeine L1, Redis L2, and PostgreSQL fallback.
+- View per-link daily clicks, referrers, browser, and device analytics.
+- Protect registration (60/hour per IP), login (10 per 15 minutes per
+  IP/email), and link creation (20/hour per user) with token-bucket rate limits;
+  throttled requests return 429 with `Retry-After`.
+- Use a responsive React dashboard with loading, empty, and error states.
+- Inspect health, Prometheus metrics, request IDs, and distributed traces.
+
+## Screenshots
+
+The public authentication pages are shown below; no account or personal data is
+included.
+
+![Linkly sign-in page](docs/screenshots/login.png)
+
+![Linkly registration page](docs/screenshots/register.png)
+
+## Architecture
+
+```mermaid
+flowchart LR
+  visitor[Visitor browser] -->|GET /{code}| api[Spring Boot API]
+  user[User browser] --> frontend[React app on Vercel]
+  frontend -->|REST + JWT| api
+  api --> l1[(Caffeine L1)]
+  l1 -->|miss| l2[(Redis L2)]
+  l2 -->|miss| db[(PostgreSQL)]
+  api -->|enqueue click| queue[[Bounded in-memory queue]]
+  queue --> writer[Batch writer]
+  writer --> db
+  db --> rollup[Scheduled analytics rollup]
+  rollup --> db
+  actions[GitHub Actions] -->|build and publish| ghcr[GHCR]
+  ghcr -->|deploy hook| render[Render backend]
+```
+
+### Entity relationship diagram
+
+```mermaid
+erDiagram
+  USERS ||--o{ LINKS : owns
+  USERS ||--o{ REFRESH_TOKENS : has
+  LINKS ||--o{ CLICK_EVENTS : receives
+  LINKS ||--o{ LINK_DAILY_STATS : aggregates
+  LINKS ||--o{ LINK_DAILY_REFERRER_STATS : groups
+  LINKS ||--o{ LINK_DAILY_BROWSER_STATS : groups
+  LINKS ||--o{ LINK_DAILY_DEVICE_STATS : groups
+```
+
+`CLICK_EVENTS` contains only a salted IP hash, never a clear-text IP address.
+Daily analytics dimensions are rolled up separately so raw click events can be
+removed after their retention period.
+
 ## Local development
 
 Requirements: Docker Compose, Java 21, Maven, and Node.js.
@@ -80,6 +145,15 @@ The JaCoCo report is written to `backend/target/site/jacoco/index.html`.
 `verify` enforces at least 70% line coverage overall and 100% line coverage for
 ID generation and URL validation.
 
+Run frontend tests, lint, and the production build from `frontend`:
+
+```powershell
+npm ci
+npm test
+npm run lint
+npm run build
+```
+
 For a local redirect load test, start the Compose stack and use a dedicated
 local Linkly account. The script creates and warms one link, runs a 95% cached
 redirect / 5% cache-miss mix ramping to 200 requests per second, then soft-deletes
@@ -138,7 +212,9 @@ keep-alive monitor off unless its usage fits the current Render allowance.
 5. **Vercel Hobby:** import the repository, set the project root to `frontend`,
    build command to `npm run build`, output directory to `dist`, and
    `VITE_API_BASE_URL` to the Render service origin. Set Render's
-   `CORS_ALLOWED_ORIGIN` to the exact Vercel production origin, then redeploy.
+   `CORS_ALLOWED_ORIGIN` to `https://url-shortener-pi-lilac.vercel.app`, then
+   redeploy. The `frontend/vercel.json` rewrite sends SPA routes such as
+   `/register` to the app entry point, including on direct visits and reloads.
 
 Finally, register from the live frontend, create a short link, and open it to
 confirm the redirect reaches the backend. The first request may take a minute
@@ -192,19 +268,42 @@ com.linkly
 `controller` handles HTTP, `service` contains use-case logic, `repository` reads and
 writes the database, `entity` maps database tables, and `dto` defines API payloads.
 
-## Rate limits
+## Key design decisions
 
-The backend applies in-memory token-bucket limits to registration (60 requests
-per hour per IP), login (10 requests per 15 minutes per IP and normalized
-email), and link creation (20 requests per hour per user). Redirects are not
-rate-limited. Rejections return an RFC 7807 response with status 429 and a
-`Retry-After` header. The limits are configurable under `linkly.rate-limit` in
-`application.yml`; the in-memory buckets are intended for a single backend
-instance.
+- **Short codes (ADR-01):** a database sequence is multiplied by a stable,
+  coprime key modulo `62^7` and encoded in Base62. This avoids generated-code
+  collisions while making sequential IDs less obvious.
+- **Redirect cache (ADR-02):** Caffeine L1 reduces Redis usage; Redis L2 and
+  PostgreSQL are fallbacks. Redirects use 302 so they remain changeable and
+  countable.
+- **Rate limiting (ADR-03):** token buckets protect account and link-creation
+  endpoints, but not redirects.
+- **Click analytics (ADR-04):** a bounded in-process queue and batch inserts
+  keep analytics work off the redirect response path; Kafka is not required.
+- **Persistence (ADR-05):** PostgreSQL is hosted separately from the backend
+  because the selected free backend host does not provide suitable persistent
+  free Postgres.
+- **Code organization (ADR-06):** the backend is grouped by feature, then by
+  responsibility.
+
+## Known limitations
+
+- Free-tier backend and database cold starts can make the first request slow.
+- Rate-limit buckets are in memory and are not shared across multiple backend
+  instances; the current deployment is designed for one instance.
+- Click events waiting in the bounded in-memory queue can be lost if the
+  process crashes. Analytics are eventually consistent and may lag by up to
+  10 seconds; events are dropped and counted if the queue fills.
+- The frontend stores the rotating refresh token in `sessionStorage`. This
+  supports restoring a session in the same tab but is readable by JavaScript,
+  so an XSS vulnerability could expose it.
+- The k6 figures below are from an isolated local environment, not a production
+  capacity guarantee. Load tests must not be run against free hosted services.
+- Free-tier quotas, eligibility, and terms can change; verify provider pricing
+  before relying on them.
 
 ## Project documentation
 
 Architecture, requirements, and design decisions are documented in
-[`design.md`](design.md) and [`requirement.md`](requirement.md). API documentation,
-deployment instructions, and project screenshots will be added as those features
-are implemented.
+[`design.md`](design.md) and [`requirement.md`](requirement.md). Interactive API
+documentation is available at the live [Swagger UI](https://linkly-api-066k.onrender.com/swagger-ui.html).
